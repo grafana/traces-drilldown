@@ -47,7 +47,7 @@
     "@testing-library/user-event": "14.6.13",
     "@types/jest": "30.0.0",
     "@types/lodash": "4.17.28",
-    "@types/node": "24.10.1",
+    "@types/node": "24.19.4",
     "@types/react": "18.3.32",
     "@types/react-dom": "18.3.7",
     "@types/semver": "7.8.0",
@@ -77,7 +77,7 @@
     "semver": "7.8.5",
     "ts-checker-rspack-plugin": "1.7.2",
     "ts-node": "10.9.2",
-    "typescript": "5.8.3",
+    "typescript": "5.9.3",
     "webpack": "5.111.1",
     "ws": "8.22.1"
   },
