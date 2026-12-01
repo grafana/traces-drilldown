@@ -22,6 +22,7 @@ import {
 } from '@grafana/data';
 import { LoadingStateScene } from 'components/states/LoadingState/LoadingStateScene';
 import { EmptyStateScene } from 'components/states/EmptyState/EmptyStateScene';
+import { ErrorStateScene } from 'components/states/ErrorState/ErrorStateScene';
 import { css } from '@emotion/css';
 import Skeleton from 'react-loading-skeleton';
 import { t, Trans } from '@grafana/i18n';
@@ -45,7 +46,7 @@ import { getTraceOpenTestId, testIds } from 'utils/testIds';
 
 export interface SpanListSceneState extends SceneObjectState {
   panel?: SceneFlexLayout;
-  dataState: 'empty' | 'loading' | 'done';
+  dataState: 'empty' | 'loading' | 'done' | 'error';
 }
 
 export class SpanListScene extends SceneObjectBase<SpanListSceneState> {
@@ -178,6 +179,21 @@ export class SpanListScene extends SceneObjectBase<SpanListSceneState> {
           children: [
             new LoadingStateScene({
               component: SkeletonComponent,
+            }),
+          ],
+        }),
+      });
+      return;
+    }
+    if (data?.state === LoadingState.Error) {
+      this.setState({
+        dataState: 'error',
+        panel: new SceneFlexLayout({
+          children: [
+            new SceneFlexItem({
+              body: new ErrorStateScene({
+                message: data.errors?.[0]?.message ?? t('span-list-scene.query-error', 'An error occurred in the query'),
+              }),
             }),
           ],
         }),

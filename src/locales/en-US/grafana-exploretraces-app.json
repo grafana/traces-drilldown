@@ -203,7 +203,8 @@
   },
   "span-list-scene": {
     "description": "View a list of spans for the current set of filters.",
-    "open-in-new-tab": "Open in new tab"
+    "open-in-new-tab": "Open in new tab",
+    "query-error": "An error occurred in the query"
   },
   "sparkline-cell": {
     "no-data": "No data",
