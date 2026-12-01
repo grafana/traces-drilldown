@@ -121,22 +121,22 @@ importers:
         version: 1.59.1
       '@rspack/cli':
         specifier: 2.3.0
-        version: 2.3.0(@rspack/core@2.3.0(@swc/helpers@0.5.23))
+        version: 2.3.0(@rspack/core@2.3.0(@swc/helpers@0.5.24))
       '@rspack/core':
         specifier: 2.3.0
-        version: 2.3.0(@swc/helpers@0.5.23)
+        version: 2.3.0(@swc/helpers@0.5.24)
       '@stylistic/eslint-plugin':
         specifier: 5.10.0
         version: 5.10.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))
       '@swc/core':
         specifier: 1.16.20
-        version: 1.16.20(@swc/helpers@0.5.23)
+        version: 1.16.20(@swc/helpers@0.5.24)
       '@swc/helpers':
-        specifier: 0.5.23
-        version: 0.5.23
+        specifier: 0.5.24
+        version: 0.5.24
       '@swc/jest':
         specifier: 0.2.39
-        version: 0.2.39(@swc/core@1.16.20(@swc/helpers@0.5.23))
+        version: 0.2.39(@swc/core@1.16.20(@swc/helpers@0.5.24))
       '@testing-library/dom':
         specifier: 10.4.2
         version: 10.4.2
@@ -196,7 +196,7 @@ importers:
         version: 7.1.1(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
       i18next-cli:
         specifier: 1.74.2
-        version: 1.74.2(@swc/helpers@0.5.23)(@types/node@24.10.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.8.3)
+        version: 1.74.2(@swc/helpers@0.5.24)(@types/node@24.10.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.8.3)
       identity-obj-proxy:
         specifier: 3.0.0
         version: 3.0.0
@@ -205,7 +205,7 @@ importers:
         version: 0.12.2
       jest:
         specifier: 30.5.2
-        version: 30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3))
+        version: 30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3))
       jest-canvas-mock:
         specifier: 2.5.2
         version: 2.5.2
@@ -235,22 +235,22 @@ importers:
         version: 1.105.1
       sass-loader:
         specifier: 16.0.8
-        version: 16.0.8(@rspack/core@2.3.0(@swc/helpers@0.5.23))(sass@1.105.1)(webpack@5.111.1)
+        version: 16.0.8(@rspack/core@2.3.0(@swc/helpers@0.5.24))(sass@1.105.1)(webpack@5.111.1)
       semver:
         specifier: ^7.8.5
         version: 7.8.5
       ts-checker-rspack-plugin:
         specifier: 1.7.2
-        version: 1.7.2(@rspack/core@2.3.0(@swc/helpers@0.5.23))(typescript@5.8.3)
+        version: 1.7.2(@rspack/core@2.3.0(@swc/helpers@0.5.24))(typescript@5.8.3)
       ts-node:
         specifier: 10.9.2
-        version: 10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3)
+        version: 10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3)
       typescript:
         specifier: 5.8.3
         version: 5.8.3
       webpack:
         specifier: 5.111.1
-        version: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack-cli@5.1.4)
+        version: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack-cli@5.1.4)
       ws:
         specifier: 8.22.1
         version: 8.22.1
@@ -2024,8 +2024,8 @@ packages:
   '@swc/counter@0.1.3':
     resolution: {integrity: sha512-e2BR4lsJkkRlKZ/qCHPw9ZaSxc0MVUd7gtbtaB7aMvHeJVYe8sOB8DBZkP2DtISHGSku9sCK6T6cnY0CtXrOCQ==}
 
-  '@swc/helpers@0.5.23':
-    resolution: {integrity: sha512-5lSsMOTXURePglDfvuAQUqkGek9Hg2kksOYay2m0+XR++b2NWYL/4sWyuvVBIs8oKnJaxkdi9whaL/sqN13afw==}
+  '@swc/helpers@0.5.24':
+    resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
 
   '@swc/jest@0.2.39':
     resolution: {integrity: sha512-eyokjOwYd0Q8RnMHri+8/FS1HIrIUKK/sRrFp8c1dThUOfNeCWbLmBP1P5VsKdvmkd25JaH+OKYwEYiAYg9YAA==}
@@ -6695,15 +6695,15 @@ snapshots:
 
   '@internationalized/date@3.12.4':
     dependencies:
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
 
   '@internationalized/number@3.6.9':
     dependencies:
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
 
   '@internationalized/string@3.2.10':
     dependencies:
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
 
   '@isaacs/nonrecursive-glob-match@1.0.3': {}
 
@@ -6726,7 +6726,7 @@ snapshots:
       jest-util: 30.5.1
       slash: 3.0.0
 
-  '@jest/core@30.5.2(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3))':
+  '@jest/core@30.5.2(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3))':
     dependencies:
       '@jest/console': 30.5.2
       '@jest/pattern': 30.5.0
@@ -6742,7 +6742,7 @@ snapshots:
       fast-json-stable-stringify: 2.1.0
       graceful-fs: 4.2.11
       jest-changed-files: 30.5.1
-      jest-config: 30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3))
+      jest-config: 30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3))
       jest-haste-map: 30.5.1
       jest-message-util: 30.5.1
       jest-regex-util: 30.5.0
@@ -7541,21 +7541,21 @@ snapshots:
 
   '@react-aria/dialog@3.6.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
       react: 18.3.1
       react-aria: 3.53.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-dom: 18.3.1(react@18.3.1)
 
   '@react-aria/focus@3.22.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
       react: 18.3.1
       react-aria: 3.53.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-dom: 18.3.1(react@18.3.1)
 
   '@react-aria/overlays@3.32.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
       react: 18.3.1
       react-aria: 3.53.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-dom: 18.3.1(react@18.3.1)
@@ -7637,15 +7637,15 @@ snapshots:
       '@rspack/binding-win32-ia32-msvc': 2.3.0
       '@rspack/binding-win32-x64-msvc': 2.3.0
 
-  '@rspack/cli@2.3.0(@rspack/core@2.3.0(@swc/helpers@0.5.23))':
+  '@rspack/cli@2.3.0(@rspack/core@2.3.0(@swc/helpers@0.5.24))':
     dependencies:
-      '@rspack/core': 2.3.0(@swc/helpers@0.5.23)
+      '@rspack/core': 2.3.0(@swc/helpers@0.5.24)
 
-  '@rspack/core@2.3.0(@swc/helpers@0.5.23)':
+  '@rspack/core@2.3.0(@swc/helpers@0.5.24)':
     dependencies:
       '@rspack/binding': 2.3.0
     optionalDependencies:
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
 
   '@rspack/lite-tapable@1.3.0': {}
 
@@ -7711,7 +7711,7 @@ snapshots:
   '@swc/core-win32-x64-msvc@1.16.20':
     optional: true
 
-  '@swc/core@1.16.20(@swc/helpers@0.5.23)':
+  '@swc/core@1.16.20(@swc/helpers@0.5.24)':
     dependencies:
       '@swc/counter': 0.1.3
       '@swc/types': 0.1.28
@@ -7728,18 +7728,16 @@ snapshots:
       '@swc/core-win32-arm64-msvc': 1.16.20
       '@swc/core-win32-ia32-msvc': 1.16.20
       '@swc/core-win32-x64-msvc': 1.16.20
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
 
   '@swc/counter@0.1.3': {}
 
-  '@swc/helpers@0.5.23':
-    dependencies:
-      tslib: 2.8.1
+  '@swc/helpers@0.5.24': {}
 
-  '@swc/jest@0.2.39(@swc/core@1.16.20(@swc/helpers@0.5.23))':
+  '@swc/jest@0.2.39(@swc/core@1.16.20(@swc/helpers@0.5.24))':
     dependencies:
       '@jest/create-cache-key-function': 30.5.1
-      '@swc/core': 1.16.20(@swc/helpers@0.5.23)
+      '@swc/core': 1.16.20(@swc/helpers@0.5.24)
       '@swc/counter': 0.1.3
       jsonc-parser: 3.3.1
 
@@ -8239,19 +8237,19 @@ snapshots:
 
   '@webpack-cli/configtest@2.1.1(webpack-cli@5.1.4)(webpack@5.111.1)':
     dependencies:
-      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack-cli@5.1.4)
+      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack-cli@5.1.4)
       webpack-cli: 5.1.4(webpack@5.111.1)
     optional: true
 
   '@webpack-cli/info@2.0.2(webpack-cli@5.1.4)(webpack@5.111.1)':
     dependencies:
-      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack-cli@5.1.4)
+      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack-cli@5.1.4)
       webpack-cli: 5.1.4(webpack@5.111.1)
     optional: true
 
   '@webpack-cli/serve@2.0.5(webpack-cli@5.1.4)(webpack@5.111.1)':
     dependencies:
-      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack-cli@5.1.4)
+      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack-cli@5.1.4)
       webpack-cli: 5.1.4(webpack@5.111.1)
     optional: true
 
@@ -8736,7 +8734,7 @@ snapshots:
       jest-worker: 30.5.1
       picomatch: 4.0.7
       tinyglobby: 0.2.17
-      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack-cli@5.1.4)
+      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack-cli@5.1.4)
     optionalDependencies:
       eslint: 9.39.5(jiti@2.7.0)(supports-color@8.1.1)
       typescript: 5.8.3
@@ -9392,16 +9390,16 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.29.10
 
-  i18next-cli@1.74.2(@swc/helpers@0.5.23)(@types/node@24.10.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.8.3):
+  i18next-cli@1.74.2(@swc/helpers@0.5.24)(@types/node@24.10.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.8.3):
     dependencies:
       '@croct/json5-parser': 0.2.2
-      '@swc/core': 1.16.20(@swc/helpers@0.5.23)
+      '@swc/core': 1.16.20(@swc/helpers@0.5.24)
       chokidar: 5.0.0
       commander: 15.0.0
       execa: 10.2.1
       glob: 14.0.2
       i18next: 26.5.10(typescript@5.8.3)
-      i18next-resources-for-ts: 2.1.1(@swc/helpers@0.5.23)
+      i18next-resources-for-ts: 2.1.1(@swc/helpers@0.5.24)
       inquirer: 14.2.4(@types/node@24.10.1)
       jiti: 2.7.0
       jsonc-parser: 3.3.1
@@ -9422,10 +9420,10 @@ snapshots:
     dependencies:
       i18next: 19.9.2
 
-  i18next-resources-for-ts@2.1.1(@swc/helpers@0.5.23):
+  i18next-resources-for-ts@2.1.1(@swc/helpers@0.5.24):
     dependencies:
       '@babel/runtime': 7.29.10
-      '@swc/core': 1.16.20(@swc/helpers@0.5.23)
+      '@swc/core': 1.16.20(@swc/helpers@0.5.24)
       chokidar: 5.0.0
       yaml: 2.9.1
     transitivePeerDependencies:
@@ -9732,15 +9730,15 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  jest-cli@30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3)):
+  jest-cli@30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3)):
     dependencies:
-      '@jest/core': 30.5.2(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3))
+      '@jest/core': 30.5.2(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3))
       '@jest/test-result': 30.5.2
       '@jest/types': 30.5.1
       chalk: 4.1.2
       exit-x: 0.2.2
       import-local: 3.2.0
-      jest-config: 30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3))
+      jest-config: 30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3))
       jest-util: 30.5.1
       jest-validate: 30.5.1
       yargs: 17.7.3
@@ -9751,7 +9749,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  jest-config@30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3)):
+  jest-config@30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3)):
     dependencies:
       '@babel/core': 7.29.7(supports-color@8.1.1)
       '@jest/get-type': 30.5.0
@@ -9778,7 +9776,7 @@ snapshots:
       strip-json-comments: 3.1.1
     optionalDependencies:
       '@types/node': 24.10.1
-      ts-node: 10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3)
+      ts-node: 10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3)
     transitivePeerDependencies:
       - babel-plugin-macros
       - supports-color
@@ -10013,12 +10011,12 @@ snapshots:
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
-  jest@30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3)):
+  jest@30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3)):
     dependencies:
-      '@jest/core': 30.5.2(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3))
+      '@jest/core': 30.5.2(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3))
       '@jest/types': 30.5.1
       import-local: 3.2.0
-      jest-cli: 30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3))
+      jest-cli: 30.5.2(@types/node@24.10.1)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3))
     transitivePeerDependencies:
       - '@types/node'
       - babel-plugin-macros
@@ -10278,15 +10276,15 @@ snapshots:
 
   minimist@1.2.8: {}
 
-  minimizer-webpack-plugin@5.13.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack@5.111.1):
+  minimizer-webpack-plugin@5.13.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack@5.111.1):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.8.1(webpack@5.111.1)
       terser: 5.51.2
-      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack-cli@5.1.4)
+      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack-cli@5.1.4)
     optionalDependencies:
-      '@swc/core': 1.16.20(@swc/helpers@0.5.23)
+      '@swc/core': 1.16.20(@swc/helpers@0.5.24)
       postcss: 8.5.31
 
   minipass@7.1.3: {}
@@ -10672,7 +10670,7 @@ snapshots:
       '@internationalized/number': 3.6.9
       '@internationalized/string': 3.2.10
       '@react-types/shared': 3.37.0(react@18.3.1)
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
       aria-hidden: 1.2.6
       clsx: 2.1.1
       react: 18.3.1
@@ -10867,7 +10865,7 @@ snapshots:
       '@internationalized/number': 3.6.9
       '@internationalized/string': 3.2.10
       '@react-types/shared': 3.37.0(react@18.3.1)
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
       react: 18.3.1
       use-sync-external-store: 1.7.0(react@18.3.1)
 
@@ -11046,13 +11044,13 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sass-loader@16.0.8(@rspack/core@2.3.0(@swc/helpers@0.5.23))(sass@1.105.1)(webpack@5.111.1):
+  sass-loader@16.0.8(@rspack/core@2.3.0(@swc/helpers@0.5.24))(sass@1.105.1)(webpack@5.111.1):
     dependencies:
       neo-async: 2.6.2
     optionalDependencies:
-      '@rspack/core': 2.3.0(@swc/helpers@0.5.23)
+      '@rspack/core': 2.3.0(@swc/helpers@0.5.24)
       sass: 1.105.1
-      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack-cli@5.1.4)
+      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack-cli@5.1.4)
 
   sass@1.105.1:
     dependencies:
@@ -11077,7 +11075,7 @@ snapshots:
       ajv-formats: 3.0.1
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack-cli@5.1.4)
+      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack-cli@5.1.4)
 
   screenfull@5.2.0: {}
 
@@ -11459,7 +11457,7 @@ snapshots:
     dependencies:
       typescript: 5.8.3
 
-  ts-checker-rspack-plugin@1.7.2(@rspack/core@2.3.0(@swc/helpers@0.5.23))(typescript@5.8.3):
+  ts-checker-rspack-plugin@1.7.2(@rspack/core@2.3.0(@swc/helpers@0.5.24))(typescript@5.8.3):
     dependencies:
       '@rspack/lite-tapable': 1.3.0
       chokidar: 5.0.0
@@ -11467,11 +11465,11 @@ snapshots:
       picocolors: 1.1.1
       typescript: 5.8.3
     optionalDependencies:
-      '@rspack/core': 2.3.0(@swc/helpers@0.5.23)
+      '@rspack/core': 2.3.0(@swc/helpers@0.5.24)
 
   ts-easing@0.2.0: {}
 
-  ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.23))(@types/node@24.10.1)(typescript@5.8.3):
+  ts-node@10.9.2(@swc/core@1.16.20(@swc/helpers@0.5.24))(@types/node@24.10.1)(typescript@5.8.3):
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       '@tsconfig/node10': 1.0.13
@@ -11489,7 +11487,7 @@ snapshots:
       v8-compile-cache-lib: 3.0.1
       yn: 3.1.1
     optionalDependencies:
-      '@swc/core': 1.16.20(@swc/helpers@0.5.23)
+      '@swc/core': 1.16.20(@swc/helpers@0.5.24)
 
   tslib@2.8.1: {}
 
@@ -11667,7 +11665,7 @@ snapshots:
       import-local: 3.2.0
       interpret: 3.1.1
       rechoir: 0.8.0
-      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack-cli@5.1.4)
+      webpack: 5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack-cli@5.1.4)
       webpack-merge: 5.10.0
     optional: true
 
@@ -11680,7 +11678,7 @@ snapshots:
 
   webpack-sources@3.6.0: {}
 
-  webpack@5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack-cli@5.1.4):
+  webpack@5.111.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack-cli@5.1.4):
     dependencies:
       '@types/estree': 1.0.9
       '@types/json-schema': 7.0.15
@@ -11694,7 +11692,7 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.11
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.13.1(@swc/core@1.16.20(@swc/helpers@0.5.23))(postcss@8.5.31)(webpack@5.111.1)
+      minimizer-webpack-plugin: 5.13.1(@swc/core@1.16.20(@swc/helpers@0.5.24))(postcss@8.5.31)(webpack@5.111.1)
       schema-utils: 4.8.1(webpack@5.111.1)
       tapable: 2.3.3
       watchpack: 2.6.3
