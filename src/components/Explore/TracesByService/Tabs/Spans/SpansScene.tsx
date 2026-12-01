@@ -17,12 +17,6 @@ export class SpansScene extends SceneObjectBase<SpansSceneState> {
 
   private _onActivate() {
     this._subs.add(
-      getTraceByServiceScene(this).state.$data?.subscribeToState(() => {
-        this.updateBody();
-      })
-    );
-
-    this._subs.add(
       getTraceByServiceScene(this).subscribeToState((newState, prevState) => {
         if (newState.$data?.state.key !== prevState.$data?.state.key) {
           this.updateBody();
