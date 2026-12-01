@@ -56,7 +56,7 @@
     "@typescript-eslint/parser": "8.67.0",
     "diagnostics-webpack-plugin": "1.0.1",
     "eslint": "9.39.5",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.1.9",
     "eslint-plugin-jsdoc": "62.9.0",
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
