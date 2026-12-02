@@ -202,7 +202,8 @@
   },
   "span-list-scene": {
     "description": "檢視目前篩選條件的範圍清單。",
-    "open-in-new-tab": "在新分頁中開啟"
+    "open-in-new-tab": "在新分頁中開啟",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "無資料",

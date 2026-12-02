@@ -202,7 +202,8 @@
   },
   "span-list-scene": {
     "description": "Lihat daftar span untuk rangkaian filter saat ini.",
-    "open-in-new-tab": "Buka di tab baru"
+    "open-in-new-tab": "Buka di tab baru",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "Tidak ada data",
