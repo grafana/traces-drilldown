@@ -203,7 +203,8 @@
   },
   "span-list-scene": {
     "description": "Ver una lista de spans para el conjunto de filtros actual.",
-    "open-in-new-tab": "Abrir en pestaña nueva"
+    "open-in-new-tab": "Abrir en pestaña nueva",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "No hay datos",

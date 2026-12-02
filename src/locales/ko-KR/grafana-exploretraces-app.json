@@ -202,7 +202,8 @@
   },
   "span-list-scene": {
     "description": "현재 필터 설정에 대한 스팬 목록을 확인합니다.",
-    "open-in-new-tab": "새 탭에서 열기"
+    "open-in-new-tab": "새 탭에서 열기",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "데이터 없음",

@@ -202,7 +202,8 @@
   },
   "span-list-scene": {
     "description": "現在のフィルター条件に該当するスパンの一覧を表示します。",
-    "open-in-new-tab": "新しいタブで開く"
+    "open-in-new-tab": "新しいタブで開く",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "データなし",

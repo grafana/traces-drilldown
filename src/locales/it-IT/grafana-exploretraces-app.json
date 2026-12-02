@@ -203,7 +203,8 @@
   },
   "span-list-scene": {
     "description": "Visualizza un elenco di intervalli per il set di filtri corrente.",
-    "open-in-new-tab": "Apri in una nuova scheda"
+    "open-in-new-tab": "Apri in una nuova scheda",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "Nessun dato",

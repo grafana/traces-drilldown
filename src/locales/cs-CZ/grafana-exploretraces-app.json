@@ -205,7 +205,8 @@
   },
   "span-list-scene": {
     "description": "Zobrazit seznam rozsahů pro aktuální sadu filtrů.",
-    "open-in-new-tab": "Otevřít v nové záložce"
+    "open-in-new-tab": "Otevřít v nové záložce",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "Žádná data",

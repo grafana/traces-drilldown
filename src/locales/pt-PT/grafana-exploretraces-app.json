@@ -203,7 +203,8 @@
   },
   "span-list-scene": {
     "description": "Ver uma lista de intervalos relativamente ao conjunto atual de filtros.",
-    "open-in-new-tab": "Abrir num novo separador"
+    "open-in-new-tab": "Abrir num novo separador",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "Sem dados",

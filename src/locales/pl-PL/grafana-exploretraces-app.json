@@ -205,7 +205,8 @@
   },
   "span-list-scene": {
     "description": "Wyświetl listę zakresów dla bieżącego zestawu filtrów.",
-    "open-in-new-tab": "Otwórz w nowej karcie"
+    "open-in-new-tab": "Otwórz w nowej karcie",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "Brak danych",

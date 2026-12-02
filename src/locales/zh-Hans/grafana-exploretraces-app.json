@@ -202,7 +202,8 @@
   },
   "span-list-scene": {
     "description": "查看当前筛选条件组的跨度列表。",
-    "open-in-new-tab": "在新选项卡中打开"
+    "open-in-new-tab": "在新选项卡中打开",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "无数据",
