@@ -40,3 +40,5 @@ overrides:
 
 minimumReleaseAgeExclude:
   - '@grafana/scenes@9.2.2'
+  # Renovate security update: ws@8.23.0
+  - ws@8.23.0
