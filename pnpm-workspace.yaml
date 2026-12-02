@@ -28,7 +28,7 @@ overrides:
   serialize-javascript: ^7.1.0
   'js-yaml@^3': ^4.3.2
   micromatch: npm:picomatch@^2.3.2
-  glob: 14.0.2
+  glob: 14.0.6
   'minimatch@^10': ^11.0.1
   deepmerge: 4.1.2
   # Grafana externalizes React Router v6 until https://github.com/grafana/grafana/issues/129933 lands.
@@ -42,3 +42,5 @@ minimumReleaseAgeExclude:
   - '@grafana/scenes@9.2.2'
   # Renovate security update: ws@8.23.0
   - ws@8.23.0
+  # Renovate security update: glob@14.0.6
+  - glob@14.0.6
