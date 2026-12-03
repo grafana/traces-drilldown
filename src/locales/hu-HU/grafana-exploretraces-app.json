@@ -123,15 +123,15 @@
     "view-label": "Nézet"
   },
   "load-search-modal": {
-    "no-saved-searches": "Nincsenek megjeleníthető mentett keresések.",
+    "no-saved-searches": "",
     "remove-tooltip": "Eltávolítás",
     "select-button": "Kiválasztás",
-    "title": "Korábban mentett keresés betöltése"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "Mentett lekérdezés betöltése",
-    "load-saved-search": "Mentett keresés betöltése",
-    "no-saved-searches": "Nincsenek betölthető mentett keresések"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "Megnyitás a Traces Drilldownban"
@@ -178,22 +178,22 @@
     "comparison-selection": "Összehasonlítás kiválasztása"
   },
   "save-search-button": {
-    "save-in-saved-queries": "Mentés a mentett lekérdezések közé",
-    "save-search": "Keresés mentése"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "Mégse",
     "close": "Bezárás",
-    "existing-search-warning": "Már létezik egy korábban mentett keresés ugyanezzel a lekérdezéssel: {{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "Leírás",
       "title": "Cím"
     },
-    "info-alert": "A mentett kereséseket a böngésző helyileg tárolja, így azok csak ezen az eszközön lesznek elérhetőek.",
+    "info-alert": "",
     "save": "Mentés",
-    "success-message": "Keresés sikeresen mentve.",
+    "success-message": "",
     "success-title": "Sikerült",
-    "title": "Aktuális keresés mentése"
+    "title": ""
   },
   "search": {
     "placeholder": "Keresés"

@@ -123,15 +123,15 @@
     "view-label": "Visualizar"
   },
   "load-search-modal": {
-    "no-saved-searches": "Nenhuma busca salva para exibir.",
+    "no-saved-searches": "",
     "remove-tooltip": "Remover",
     "select-button": "Selecionar",
-    "title": "Carregar uma busca salva anteriormente"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "Carregar consulta salva",
-    "load-saved-search": "Carregar busca salva",
-    "no-saved-searches": "Nenhuma busca salva para carregar"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "Abrir no Detalhamento de rastros"
@@ -178,22 +178,22 @@
     "comparison-selection": "Seleção de comparação"
   },
   "save-search-button": {
-    "save-in-saved-queries": "Salvar em Consultas salvas",
-    "save-search": "Salvar busca"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "Cancelar",
     "close": "Fechar",
-    "existing-search-warning": "Há uma busca salva anteriormente com a mesma consulta: {{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "Descrição",
       "title": "Título"
     },
-    "info-alert": "As buscas salvas são armazenadas localmente no seu navegador e só estarão disponíveis neste dispositivo.",
+    "info-alert": "",
     "save": "Salvar",
-    "success-message": "Busca salva com sucesso.",
+    "success-message": "",
     "success-title": "Sucesso",
-    "title": "Salvar busca atual"
+    "title": ""
   },
   "search": {
     "placeholder": "Buscar"

@@ -125,15 +125,15 @@
     "view-label": "Zobrazit"
   },
   "load-search-modal": {
-    "no-saved-searches": "Žádná uložená vyhledávání k zobrazení.",
+    "no-saved-searches": "",
     "remove-tooltip": "Odebrat",
     "select-button": "Vybrat",
-    "title": "Načíst dříve uložené vyhledávání"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "Načíst uložený dotaz",
-    "load-saved-search": "Načíst uložené vyhledávání",
-    "no-saved-searches": "Žádná uložená vyhledávání k načtení"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "Otevřít v drilldownu trasování"
@@ -180,22 +180,22 @@
     "comparison-selection": "Výběr srovnání"
   },
   "save-search-button": {
-    "save-in-saved-queries": "Uložit do uložených dotazů",
-    "save-search": "Uložit vyhledávání"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "Zrušit",
     "close": "Zavřít",
-    "existing-search-warning": "Existuje dříve uložené vyhledávání se stejným dotazem: {{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "Popis",
       "title": "Název"
     },
-    "info-alert": "Uložená vyhledávání se ukládají místně do vašeho prohlížeče a budou k dispozici pouze na tomto zařízení.",
+    "info-alert": "",
     "save": "Uložit",
-    "success-message": "Vyhledávání bylo úspěšně uloženo.",
+    "success-message": "",
     "success-title": "Úspěch",
-    "title": "Uložit současné vyhledávání"
+    "title": ""
   },
   "search": {
     "placeholder": "Hledat"

@@ -123,15 +123,15 @@
     "view-label": "Voir"
   },
   "load-search-modal": {
-    "no-saved-searches": "Aucune recherche enregistrée à afficher.",
+    "no-saved-searches": "",
     "remove-tooltip": "Supprimer",
     "select-button": "Sélectionner",
-    "title": "Charger une recherche enregistrée précédemment"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "Charger la requête enregistrée",
-    "load-saved-search": "Charger la recherche enregistrée",
-    "no-saved-searches": "Aucune recherche enregistrée à charger"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "Ouvrir dans Traces Drilldown"
@@ -178,22 +178,22 @@
     "comparison-selection": "Sélection de comparaison"
   },
   "save-search-button": {
-    "save-in-saved-queries": "Enregistrer dans les requêtes enregistrées",
-    "save-search": "Enregistrer la recherche"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "Annuler",
     "close": "Fermer",
-    "existing-search-warning": "Une recherche avec la même requête a déjà été enregistrée précédemment : {{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "Description",
       "title": "Titre"
     },
-    "info-alert": "Les recherches enregistrées sont stockées localement dans votre navigateur et ne seront disponibles que sur cet appareil.",
+    "info-alert": "",
     "save": "Enregistrer",
-    "success-message": "Recherche enregistrée.",
+    "success-message": "",
     "success-title": "Succès",
-    "title": "Enregistrer la recherche actuelle"
+    "title": ""
   },
   "search": {
     "placeholder": "Rechercher"

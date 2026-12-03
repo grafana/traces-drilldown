@@ -123,15 +123,15 @@
     "view-label": "Visa"
   },
   "load-search-modal": {
-    "no-saved-searches": "Inga sparade sökningar att visa.",
+    "no-saved-searches": "",
     "remove-tooltip": "Ta bort",
     "select-button": "Välj",
-    "title": "Läs in en tidigare sparad sökning"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "Läs in sparad fråga",
-    "load-saved-search": "Läs in sparad sökning",
-    "no-saved-searches": "Inga sparade sökningar att läsa in"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "Öppna i Traces Drilldown"
@@ -178,22 +178,22 @@
     "comparison-selection": "Jämförelseval"
   },
   "save-search-button": {
-    "save-in-saved-queries": "Spara i Sparade frågor",
-    "save-search": "Spara sökning"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "Avbryt",
     "close": "Stäng",
-    "existing-search-warning": "Det finns en tidigare sparad sökning med samma fråga: {{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "Beskrivning",
       "title": "Titel"
     },
-    "info-alert": "Sparade sökningar lagras lokalt i din webbläsare och kommer endast att vara tillgängliga på den här enheten.",
+    "info-alert": "",
     "save": "Spara",
-    "success-message": "Sökningen har sparats.",
+    "success-message": "",
     "success-title": "Lyckades",
-    "title": "Spara aktuell sökning"
+    "title": ""
   },
   "search": {
     "placeholder": "Sök"
