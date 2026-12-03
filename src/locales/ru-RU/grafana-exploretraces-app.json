@@ -125,15 +125,15 @@
     "view-label": "Просмотр"
   },
   "load-search-modal": {
-    "no-saved-searches": "Нет сохраненных поисковых запросов для отображения.",
+    "no-saved-searches": "",
     "remove-tooltip": "Удалить",
     "select-button": "Выбрать",
-    "title": "Загрузить ранее сохраненный поисковый запрос"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "Загрузить сохраненный запрос",
-    "load-saved-search": "Загрузить сохраненный поисковый запрос",
-    "no-saved-searches": "Нет сохраненных поисковых запросов для загрузки"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "Открыть в Traces Drilldown"
@@ -180,22 +180,22 @@
     "comparison-selection": "Выборка для сравнения"
   },
   "save-search-button": {
-    "save-in-saved-queries": "Сохранить в сохраненных запросах",
-    "save-search": "Сохранить поисковой запрос"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "Отменить",
     "close": "Закрыть",
-    "existing-search-warning": "Ранее был сохранен поисковый запрос с таким же содержимым: {{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "Описание",
       "title": "Заголовок"
     },
-    "info-alert": "Сохраненные поисковые запросы хранятся локально в вашем браузере и будут доступны только на этом устройстве.",
+    "info-alert": "",
     "save": "Сохранить",
-    "success-message": "Поисковый запрос сохранен.",
+    "success-message": "",
     "success-title": "Выполнено",
-    "title": "Сохранить текущий поисковой запрос"
+    "title": ""
   },
   "search": {
     "placeholder": "Поиск"

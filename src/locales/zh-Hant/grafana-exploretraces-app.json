@@ -122,15 +122,15 @@
     "view-label": "檢視"
   },
   "load-search-modal": {
-    "no-saved-searches": "沒有要顯示的已儲存搜尋結果。",
+    "no-saved-searches": "",
     "remove-tooltip": "移除",
     "select-button": "選取",
-    "title": "載入先前已儲存的搜尋"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "載入已儲存的查詢",
-    "load-saved-search": "載入已儲存的搜尋",
-    "no-saved-searches": "沒有要載入的已儲存搜尋結果"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "在「追蹤深入分析」中開啟"
@@ -177,22 +177,22 @@
     "comparison-selection": "比較選擇"
   },
   "save-search-button": {
-    "save-in-saved-queries": "儲存在「已儲存的查詢」中查詢",
-    "save-search": "儲存搜尋結果"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "取消",
     "close": "關閉",
-    "existing-search-warning": "之前已儲存了一個具有相同查詢的搜尋：{{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "描述",
       "title": "標題"
     },
-    "info-alert": "已儲存的搜尋會儲存在瀏覽器的本機資料中，且僅能在此裝置上使用。",
+    "info-alert": "",
     "save": "儲存",
-    "success-message": "搜尋已成功儲存。",
+    "success-message": "",
     "success-title": "成功",
-    "title": "儲存目前的搜尋結果"
+    "title": ""
   },
   "search": {
     "placeholder": "搜尋"

@@ -122,15 +122,15 @@
     "view-label": "查看"
   },
   "load-search-modal": {
-    "no-saved-searches": "没有可显示的已保存搜索。",
+    "no-saved-searches": "",
     "remove-tooltip": "移除",
     "select-button": "选择",
-    "title": "加载之前保存的搜索"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "加载已保存的查询",
-    "load-saved-search": "加载已保存的搜索",
-    "no-saved-searches": "没有要加载的已保存搜索"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "在“追踪深入分析”中打开"
@@ -177,22 +177,22 @@
     "comparison-selection": "比较所选内容"
   },
   "save-search-button": {
-    "save-in-saved-queries": "保存在“已保存的查询”中",
-    "save-search": "保存搜索"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "取消",
     "close": "关闭",
-    "existing-search-warning": "存在一个使用相同查询的已保存搜索：{{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "描述",
       "title": "标题"
     },
-    "info-alert": "已保存的搜索会存储在您的浏览器本地，并且只能在此设备上使用。",
+    "info-alert": "",
     "save": "保存",
-    "success-message": "已成功保存搜索。",
+    "success-message": "",
     "success-title": "成功",
-    "title": "保存当前搜索"
+    "title": ""
   },
   "search": {
     "placeholder": "搜索"

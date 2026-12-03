@@ -122,15 +122,15 @@
     "view-label": "表示"
   },
   "load-search-modal": {
-    "no-saved-searches": "表示できる保存済みの検索はありません。",
+    "no-saved-searches": "",
     "remove-tooltip": "削除",
     "select-button": "選択",
-    "title": "以前に保存済みの検索を読み込む"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "保存済みクエリを読み込む",
-    "load-saved-search": "保存済みの検索を読み込む",
-    "no-saved-searches": "読み込める保存済みの検索はありません"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "Traces Drilldownで開く"
@@ -177,22 +177,22 @@
     "comparison-selection": "比較対象の選択"
   },
   "save-search-button": {
-    "save-in-saved-queries": "保存済みクエリに保存",
-    "save-search": "検索を保存"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "キャンセル",
     "close": "閉じる",
-    "existing-search-warning": "同じクエリで以前に保存済みの検索があります：{{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "説明",
       "title": "タイトル"
     },
-    "info-alert": "保存済みの検索はブラウザにローカル保存され、このデバイスでのみ利用できます。",
+    "info-alert": "",
     "save": "保存",
-    "success-message": "検索を保存しました。",
+    "success-message": "",
     "success-title": "成功",
-    "title": "現在の検索を保存"
+    "title": ""
   },
   "search": {
     "placeholder": "検索"
