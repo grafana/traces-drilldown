@@ -10,6 +10,28 @@ test.describe('navigating app', () => {
   });
 });
 
+test('should preserve the selected attribute and service filter across metric and tab changes', async ({
+  tracesExplorePage,
+}) => {
+  const { page } = tracesExplorePage;
+  await page.getByRole('button', { name: 'Include', exact: true }).first().click();
+  await tracesExplorePage.assertSelectedLabel('name');
+
+  await tracesExplorePage.clickOnREDPanelRadio('duration');
+  await tracesExplorePage.clickOnREDPanelRadio('errors');
+  await tracesExplorePage.assertSelectedLabel('name');
+  await tracesExplorePage.getTab('comparison').click();
+
+  await tracesExplorePage.assertTabSelected('comparison');
+  await tracesExplorePage.assertSelectedLabel('name');
+  await expect(page).toHaveURL(/[?&]var-groupBy=name(?:&|$)/);
+  await tracesExplorePage.assertAdHocFilterPopulated({
+    label: 'service.name',
+    scope: 'Resource',
+    value: 'resource.service.name',
+  });
+});
+
 test.describe('ensure back button works for main actions', () => {
   test('clicking on errors panel, browser back and browser forward should work as expected', async ({
     tracesExplorePage,

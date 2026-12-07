@@ -77,8 +77,9 @@ export class AttributesComparisonScene extends SceneObjectBase<AttributesCompari
 
   private _onActivate() {
     const variable = getGroupByVariable(this);
-
-    variable.changeValueTo(ALL);
+    if (!variable.getValueText()) {
+      variable.changeValueTo(ALL);
+    }
 
     this.updateData();
 
@@ -167,9 +168,7 @@ export class AttributesComparisonScene extends SceneObjectBase<AttributesCompari
   }
 
   private onReferencedVariableValueChanged() {
-    const variable = getGroupByVariable(this);
-    variable.changeValueTo(ALL);
-    this.setBody(variable);
+    this.setBody(getGroupByVariable(this));
   }
 
   private onAddToFiltersClick(payload: any) {
@@ -194,7 +193,6 @@ export class AttributesComparisonScene extends SceneObjectBase<AttributesCompari
               traceExploration.getMetricFunction()
             )
           : buildAttributeComparison(
-              this,
               variable,
               (frame: DataFrame) => [
                 new AddToFiltersAction({

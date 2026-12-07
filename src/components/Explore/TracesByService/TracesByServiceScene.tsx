@@ -32,7 +32,6 @@ import {
   VAR_DATASOURCE_EXPR,
   MetricFunction,
   ComparisonSelection,
-  ALL,
   VAR_LATENCY_THRESHOLD_EXPR,
   filterStreamingProgressTransformations,
 } from '../../../utils/shared';
@@ -41,7 +40,6 @@ import { TabsBarScene, actionViewsDefinitions } from './Tabs/TabsBarScene';
 import { isEqual } from 'lodash';
 import {
   getDatasourceVariable,
-  getGroupByVariable,
   getLatencyThresholdVariable,
   getSpanListColumnsVariable,
   getTraceExplorationScene,
@@ -116,10 +114,7 @@ export class TracesByServiceScene extends SceneObjectBase<TraceSceneState> {
           this.setState({ selection: undefined });
         }
 
-        // Set group by to All when starting a comparison
         if (!isEqual(newState.selection, prevState.selection)) {
-          const groupByVar = getGroupByVariable(this);
-          groupByVar.changeValueTo(ALL);
           this.updateQueryRunner(metricVariable.getValue() as MetricFunction);
         }
       })
