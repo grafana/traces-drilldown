@@ -10,39 +10,22 @@ import {
   SceneObjectBase,
   SceneObjectState,
 } from '@grafana/scenes';
-import {
-  DataFrame,
-  GrafanaTheme2,
-  LoadingState,
-  PanelData,
-  locationUtil,
-  toURLRange,
-  urlUtil,
-  toOption,
-} from '@grafana/data';
+import { DataFrame, GrafanaTheme2, LoadingState, PanelData, locationUtil, toURLRange, urlUtil } from '@grafana/data';
 import { LoadingStateScene } from 'components/states/LoadingState/LoadingStateScene';
 import { EmptyStateScene } from 'components/states/EmptyState/EmptyStateScene';
 import { ErrorStateScene } from 'components/states/ErrorState/ErrorStateScene';
 import { css } from '@emotion/css';
 import Skeleton from 'react-loading-skeleton';
-import { t, Trans } from '@grafana/i18n';
-import { Icon, Link, Stack, TableCellDisplayMode, TableCustomCellOptions, useStyles2, useTheme2 } from '@grafana/ui';
+import { t } from '@grafana/i18n';
+import { Icon, Link, TableCellDisplayMode, TableCustomCellOptions, useStyles2 } from '@grafana/ui';
 import { map, Observable } from 'rxjs';
-import {
-  getDataSource,
-  getSpanListColumnsVariable,
-  getTraceByServiceScene,
-  getTraceExplorationScene,
-} from '../../../../../utils/utils';
+import { getDataSource, getTraceExplorationScene } from '../../../../../utils/utils';
 import {
   EMPTY_STATE_ERROR_MESSAGE,
   EMPTY_STATE_ERROR_REMEDY_MESSAGE,
   EventTraceOpened,
-  MIN_PANEL_HEIGHT,
 } from '../../../../../utils/shared';
-import { reportAppInteraction, USER_EVENTS_PAGES, USER_EVENTS_ACTIONS } from 'utils/analytics';
-import { AttributesSidebar } from 'components/Explore/AttributesSidebar';
-import { getTraceOpenTestId, testIds } from 'utils/testIds';
+import { getTraceOpenTestId } from 'utils/testIds';
 
 export interface SpanListSceneState extends SceneObjectState {
   panel?: SceneFlexLayout;
@@ -192,7 +175,8 @@ export class SpanListScene extends SceneObjectBase<SpanListSceneState> {
           children: [
             new SceneFlexItem({
               body: new ErrorStateScene({
-                message: data.errors?.[0]?.message ?? t('span-list-scene.query-error', 'An error occurred in the query'),
+                message:
+                  data.errors?.[0]?.message ?? t('span-list-scene.query-error', 'An error occurred in the query'),
               }),
             }),
           ],
@@ -244,114 +228,11 @@ export class SpanListScene extends SceneObjectBase<SpanListSceneState> {
     }
   }
 
-  public onChange = (columns: string[]) => {
-    const variable = getSpanListColumnsVariable(this);
-    if (variable.getValue() !== columns) {
-      variable.changeValueTo(columns);
-
-      reportAppInteraction(
-        USER_EVENTS_PAGES.analyse_traces,
-        USER_EVENTS_ACTIONS.analyse_traces.span_list_columns_changed,
-        {
-          columns,
-        }
-      );
-    }
-  };
-
   public static Component = ({ model }: SceneComponentProps<SpanListScene>) => {
     const { panel } = model.useState();
-    const styles = getStyles(useTheme2());
-    const variable = getSpanListColumnsVariable(model);
-    const { attributes } = getTraceByServiceScene(model).useState();
-
-    if (!panel) {
-      return;
-    }
-
-    return (
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <div className={styles.description}>
-            <Trans i18nKey="span-list-scene.description">View a list of spans for the current set of filters.</Trans>
-          </div>
-        </div>
-        <div className={styles.content} data-testid={testIds.tracesContainer}>
-          <Stack direction="row" gap={2} width="100%">
-            <AttributesSidebar
-              options={attributes?.map((x) => toOption(x)) ?? []}
-              selected={variable.getValue() as string[]}
-              onAttributeChange={(attributes) => model.onChange(attributes ?? [])}
-              model={model}
-              showFavorites={true}
-              isMulti={true}
-            />
-            <panel.Component model={panel} />
-          </Stack>
-        </div>
-      </div>
-    );
+    return panel ? <panel.Component model={panel} /> : null;
   };
 }
-
-const getStyles = (theme: GrafanaTheme2) => {
-  return {
-    container: css({
-      display: 'contents',
-
-      '[role="cell"] > div': {
-        display: 'flex',
-        width: '100%',
-      },
-
-      '.cell-link-wrapper': {
-        display: 'flex',
-        gap: '4px',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        width: '100%',
-
-        a: {
-          padding: 4,
-          fontSize: 0,
-
-          ':hover': {
-            background: theme.colors.background.secondary,
-          },
-        },
-      },
-
-      '.cell-link': {
-        color: theme.colors.text.link,
-        cursor: 'pointer',
-        maxWidth: '300px',
-        overflow: 'hidden',
-        textOverflow: 'ellipsis',
-
-        ':hover': {
-          textDecoration: 'underline',
-        },
-      },
-    }),
-    description: css({
-      fontSize: theme.typography.body.fontSize,
-      padding: `${theme.spacing(1)} 0 ${theme.spacing(2)} 0`,
-    }),
-    header: css({
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'flex-start',
-      gap: '10px',
-    }),
-    content: css({
-      flexGrow: 1,
-      display: 'flex',
-      paddingTop: theme.spacing(0),
-      height: 'calc(100vh - 550px)',
-      minHeight: MIN_PANEL_HEIGHT,
-    }),
-  };
-};
 
 const SkeletonComponent = () => {
   const styles = useStyles2(getSkeletonStyles);
