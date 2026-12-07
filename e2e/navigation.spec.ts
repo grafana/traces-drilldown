@@ -1,3 +1,5 @@
+import type { Page } from '@playwright/test';
+
 import { AttributeItem } from '../src/types';
 import { MetricFunction } from '../src/utils/shared';
 import { getTestIdFromAttribute, testIds } from '../src/utils/testIds';
@@ -22,16 +24,7 @@ test('should preserve the selected attribute and service filter when drilling in
   await tracesExplorePage.clickOnREDPanelRadio('duration');
 
   const comparison = page.getByTestId(testIds.comparisonContainer);
-  await page.route('**/api/ds/query*', async (route) => {
-    if (!route.request().postData()?.includes('| compare(')) {
-      return route.fallback();
-    }
-
-    await comparison.waitFor();
-    const field = { name: 'Value', type: 'number', labels: { name: 'checkout-span', __meta_type: 'selection' } };
-    const frame = { schema: { refId: 'A', fields: [field] }, data: { values: [[1]] } };
-    await route.fulfill({ json: { results: { A: { frames: [frame] } } } });
-  });
+  await mockComparisonWithNameFrame(page);
 
   const plot = page.getByTestId(testIds.durationPanel).locator('section .u-over');
   await plot.dragTo(plot, { sourcePosition: { x: 20, y: 20 }, targetPosition: { x: 100, y: 60 } });
@@ -49,6 +42,39 @@ test('should preserve the selected attribute and service filter when drilling in
   await comparison.getByRole('button', { name: 'All', exact: true }).click();
   await expect(comparison.getByText('Highest difference', { exact: true })).toBeVisible();
 });
+
+for (const attribute of ['rootName', 'rootServiceName']) {
+  test(`should fall back to All when comparing Root spans grouped by ${attribute}`, async ({ tracesExplorePage }) => {
+    const { page } = tracesExplorePage;
+    const item = getTestIdFromAttribute({ label: attribute, scope: 'Span', value: attribute });
+    await expect(page.getByText('Root spans', { exact: true })).toBeVisible();
+    await page.getByTestId(testIds.breakdownContainer).getByTestId(item).click();
+    await tracesExplorePage.assertSelectedLabel(attribute);
+
+    await mockComparisonWithNameFrame(page);
+    await tracesExplorePage.getTab('comparison').click();
+    await tracesExplorePage.assertTabSelected('comparison');
+    await tracesExplorePage.assertSelectedLabel('All');
+    await expect(page).not.toHaveURL(/[?&]var-groupBy=(rootName|rootServiceName)(?:&|$)/);
+    const comparison = page.getByTestId(testIds.comparisonContainer);
+    await expect(comparison.getByText('Highest difference', { exact: true })).toBeVisible();
+    await expect(comparison.getByTestId(item)).toHaveCount(0);
+  });
+}
+
+async function mockComparisonWithNameFrame(page: Page) {
+  const comparison = page.getByTestId(testIds.comparisonContainer);
+  await page.route('**/api/ds/query*', async (route) => {
+    if (!route.request().postData()?.includes('| compare(')) {
+      return route.fallback();
+    }
+
+    await comparison.waitFor();
+    const field = { name: 'Value', type: 'number', labels: { name: 'checkout-span', __meta_type: 'selection' } };
+    const frame = { schema: { refId: 'A', fields: [field] }, data: { values: [[1]] } };
+    await route.fulfill({ json: { results: { A: { frames: [frame] } } } });
+  });
+}
 
 test.describe('ensure back button works for main actions', () => {
   test('clicking on errors panel, browser back and browser forward should work as expected', async ({
