@@ -4,19 +4,20 @@ import { FieldType, LoadingState, PanelData, getDefaultTimeRange, toDataFrame } 
 import { SceneDataNode, SceneFlexItem, sceneGraph } from '@grafana/scenes';
 import { ErrorStateScene } from 'components/states/ErrorState/ErrorStateScene';
 import { SpanListScene } from './SpanListScene';
+import { SpansScene } from './SpansScene';
 import { testIds } from 'utils/testIds';
 
-jest.mock('../../../../../utils/utils', () => ({
-  getSpanListColumnsVariable: () => ({ getValue: () => [] }),
+jest.mock('utils/utils', () => ({
+  getSpanListColumnsVariable: () => ({ getValue: () => [], useState: () => ({}) }),
   getTraceByServiceScene: () => ({ useState: () => ({ attributes: [] }) }),
 }));
 jest.mock('components/Explore/AttributesSidebar', () => ({ AttributesSidebar: () => null }));
 
 describe('trace list highlight anchor', () => {
-  it('anchors the list content on an element with a layout box', () => {
-    const panel = { Component: () => <div>Trace table</div> };
-    const model = { useState: () => ({ panel }) } as unknown as SpanListScene;
-    render(<SpanListScene.Component model={model} />);
+  it('should anchor the list content on an element with a layout box', () => {
+    const body = { Component: () => <div>Trace table</div> };
+    const model = { useState: () => ({ body }) } as unknown as SpansScene;
+    render(<SpansScene.Component model={model} />);
 
     const anchor = screen.getByTestId(testIds.tracesContainer);
     expect(anchor).toContainElement(screen.getByText('Trace table'));
