@@ -4,32 +4,20 @@ import {
   SceneCSSGridLayout,
   SceneDataNode,
   SceneDataTransformer,
-  sceneGraph,
-  SceneObject,
   VizPanelState,
 } from '@grafana/scenes';
 import { ByFrameRepeater } from '../ByFrameRepeater';
 import { map, Observable } from 'rxjs';
-import { DataFrame, FieldType, LoadingState, PanelData, reduceField, ReducerID } from '@grafana/data';
+import { DataFrame, FieldType, PanelData, reduceField, ReducerID } from '@grafana/data';
 import { getPanelConfig } from './allComparison';
 import { GRID_TEMPLATE_COLUMNS, MetricFunction } from '../../../utils/shared';
 
-export function buildAttributeComparison(
-  scene: SceneObject,
-  variable: CustomVariable,
-  actionsFn: (df: DataFrame) => VizPanelState['headerActions'],
-  metric: MetricFunction
-) {
-  const timeRange = sceneGraph.getTimeRange(scene);
-  const data = sceneGraph.getData(scene);
-  const attribute = variable.getValueText();
-  const attributeSeries = data.state.data?.series.find((d) => d.name === attribute);
+function splitComparisonFrames(series: DataFrame[], attribute: string): DataFrame[] {
+  const attributeSeries = series.find((frame) => frame.name === attribute);
   const splitFrames: DataFrame[] = [];
   const nameField = attributeSeries?.fields.find((f) => f.name === 'Value');
   const baselineField = attributeSeries?.fields.find((f) => f.name === 'Baseline');
   const selectionField = attributeSeries?.fields.find((f) => f.name === 'Selection');
-
-  const panels: Record<string, SceneCSSGridItem> = {};
 
   if (nameField && baselineField && selectionField) {
     for (let i = 0; i < nameField.values.length; i++) {
@@ -66,21 +54,26 @@ export function buildAttributeComparison(
     }
   }
 
+  return splitFrames;
+}
+
+export function buildAttributeComparison(
+  variable: CustomVariable,
+  actionsFn: (df: DataFrame) => VizPanelState['headerActions'],
+  metric: MetricFunction
+) {
+  const attribute = variable.getValueText();
+  const panels: Record<string, SceneCSSGridItem> = {};
+
   return new ByFrameRepeater({
     $data: new SceneDataTransformer({
-      $data: new SceneDataNode({
-        data: {
-          timeRange: timeRange.state.value,
-          state: LoadingState.Done,
-          series: splitFrames,
-        },
-      }),
       transformations: [
         () => (source: Observable<DataFrame[]>) => {
           return source.pipe(
-            map((data: DataFrame[]) => {
-              data.forEach((a) => reduceField({ field: a.fields[2], reducers: [ReducerID.max] }));
-              return data.sort((a, b) => {
+            map((series) => splitComparisonFrames(series, attribute)),
+            map((frames) => {
+              frames.forEach((frame) => reduceField({ field: frame.fields[2], reducers: [ReducerID.max] }));
+              return frames.sort((a, b) => {
                 return (b.fields[2].state?.calcs?.max || 0) - (a.fields[2].state?.calcs?.max || 0);
               });
             })

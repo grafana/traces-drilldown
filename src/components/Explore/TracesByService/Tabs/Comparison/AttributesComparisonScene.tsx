@@ -77,9 +77,17 @@ export class AttributesComparisonScene extends SceneObjectBase<AttributesCompari
 
   private _onActivate() {
     const variable = getGroupByVariable(this);
+    const primarySignal = getPrimarySignalVariable(this);
+    // Root spans Comparison drops rootName and rootServiceName frames,
+    // so carrying either default favorite over from Breakdown would show no data.
+    const resetExcludedGroup = () => {
+      const selected = variable.getValueText();
+      if (!selected || this.getFilteredAttributes(primarySignal.state.value).includes(selected)) {
+        this.onChange(ALL, true);
+      }
+    };
 
-    variable.changeValueTo(ALL);
-
+    resetExcludedGroup();
     this.updateData();
 
     variable.subscribeToState((newState, prevState) => {
@@ -97,10 +105,16 @@ export class AttributesComparisonScene extends SceneObjectBase<AttributesCompari
       }
     });
 
-    getPrimarySignalVariable(this).subscribeToState(() => {
-      this.updateData();
-      this.setBody(variable);
-    });
+    this._subs.add(
+      primarySignal.subscribeToState((next, prev) => {
+        if (next.value === prev.value) {
+          return;
+        }
+        resetExcludedGroup();
+        this.updateData();
+        this.setBody(variable);
+      })
+    );
 
     getTraceByServiceScene(this).subscribeToState((newState, prevState) => {
       if (!isEqual(newState.selection, prevState.selection)) {
@@ -167,9 +181,7 @@ export class AttributesComparisonScene extends SceneObjectBase<AttributesCompari
   }
 
   private onReferencedVariableValueChanged() {
-    const variable = getGroupByVariable(this);
-    variable.changeValueTo(ALL);
-    this.setBody(variable);
+    this.setBody(getGroupByVariable(this));
   }
 
   private onAddToFiltersClick(payload: any) {
@@ -194,7 +206,6 @@ export class AttributesComparisonScene extends SceneObjectBase<AttributesCompari
               traceExploration.getMetricFunction()
             )
           : buildAttributeComparison(
-              this,
               variable,
               (frame: DataFrame) => [
                 new AddToFiltersAction({
@@ -226,6 +237,9 @@ export class AttributesComparisonScene extends SceneObjectBase<AttributesCompari
     const variable = getGroupByVariable(model);
     const traceExploration = getTraceExplorationScene(model);
     const { attributes } = getTraceByServiceScene(model).useState();
+    const { value: primarySignal } = getPrimarySignalVariable(model).useState();
+    const excluded = model.getFilteredAttributes(primarySignal);
+    const visibleAttributes = (attributes ?? []).filter((attribute) => !excluded.includes(attribute));
     const styles = useStyles2(getStyles);
 
     return (
@@ -272,7 +286,7 @@ export class AttributesComparisonScene extends SceneObjectBase<AttributesCompari
         <div className={styles.content}>
           <Stack direction="row" gap={2} width="100%">
             <AttributesSidebar
-              options={getAttributesAsOptions(attributes ?? [])}
+              options={getAttributesAsOptions(visibleAttributes)}
               selected={variable.getValueText()}
               onAttributeChange={(attribute, ignore) => model.onChange(attribute ?? '', ignore)}
               model={model}
