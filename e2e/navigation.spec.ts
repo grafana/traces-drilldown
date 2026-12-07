@@ -10,17 +10,31 @@ test.describe('navigating app', () => {
   });
 });
 
-test('should preserve the selected attribute and service filter across metric and tab changes', async ({
+test('should preserve the selected attribute and service filter when drilling into duration', async ({
   tracesExplorePage,
 }) => {
   const { page } = tracesExplorePage;
   await page.getByRole('button', { name: 'Include', exact: true }).first().click();
   await tracesExplorePage.assertSelectedLabel('name');
 
-  await tracesExplorePage.clickOnREDPanelRadio('duration');
   await tracesExplorePage.clickOnREDPanelRadio('errors');
   await tracesExplorePage.assertSelectedLabel('name');
-  await tracesExplorePage.getTab('comparison').click();
+  await tracesExplorePage.clickOnREDPanelRadio('duration');
+
+  const comparison = page.getByTestId(testIds.comparisonContainer);
+  await page.route('**/api/ds/query*', async (route) => {
+    if (!route.request().postData()?.includes('| compare(')) {
+      return route.fallback();
+    }
+
+    await comparison.waitFor();
+    const field = { name: 'Value', type: 'number', labels: { name: 'checkout-span', __meta_type: 'selection' } };
+    const frame = { schema: { refId: 'A', fields: [field] }, data: { values: [[1]] } };
+    await route.fulfill({ json: { results: { A: { frames: [frame] } } } });
+  });
+
+  const plot = page.getByTestId(testIds.durationPanel).locator('section .u-over');
+  await plot.dragTo(plot, { sourcePosition: { x: 20, y: 20 }, targetPosition: { x: 100, y: 60 } });
 
   await tracesExplorePage.assertTabSelected('comparison');
   await tracesExplorePage.assertSelectedLabel('name');
@@ -30,6 +44,10 @@ test('should preserve the selected attribute and service filter across metric an
     scope: 'Resource',
     value: 'resource.service.name',
   });
+  await expect(comparison.getByText('checkout-span', { exact: true })).toBeVisible();
+
+  await comparison.getByRole('button', { name: 'All', exact: true }).click();
+  await expect(comparison.getByText('Highest difference', { exact: true })).toBeVisible();
 });
 
 test.describe('ensure back button works for main actions', () => {
