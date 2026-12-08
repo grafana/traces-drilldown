@@ -29,7 +29,7 @@ overrides:
   'js-yaml@^3': ^4.3.2
   micromatch: npm:picomatch@^2.3.2
   glob: 14.0.6
-  'minimatch@^10': 11.0.9
+  'minimatch@^10': 11.0.10
   'minimatch@^11': 11.0.10
   'cross-spawn@^7': 7.1.2
   deepmerge: 4.1.2
