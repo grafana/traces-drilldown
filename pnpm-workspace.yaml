@@ -30,7 +30,7 @@ overrides:
   micromatch: npm:picomatch@^2.3.2
   glob: 14.0.6
   'minimatch@^10': 11.0.9
-  'minimatch@^11': 11.0.9
+  'minimatch@^11': 11.0.10
   'cross-spawn@^7': 7.1.2
   deepmerge: 4.1.2
   # Grafana externalizes React Router v6 until https://github.com/grafana/grafana/issues/129933 lands.
@@ -46,3 +46,5 @@ minimumReleaseAgeExclude:
   - ws@8.23.0
   # Renovate security update: glob@14.0.6
   - glob@14.0.6
+  # Renovate security update: minimatch@11.0.10
+  - minimatch@11.0.10
