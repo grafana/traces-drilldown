@@ -1,5 +1,54 @@
 # Changelog
 
+## [3.2.1](https://github.com/grafana/traces-drilldown/compare/v3.2.0...v3.2.1) (2026-12-07)
+
+
+### 🐛 Bug Fixes
+
+* align saved query icons, labels, and order with the panel editor ([#1017](https://github.com/grafana/traces-drilldown/issues/1017)) ([91d840b](https://github.com/grafana/traces-drilldown/commit/91d840b18e03fade012d2f8e4b878ee1ba237824))
+* **deps:** override vulnerable i18next dependency ([#1019](https://github.com/grafana/traces-drilldown/issues/1019)) ([5ccfa91](https://github.com/grafana/traces-drilldown/commit/5ccfa91644e7c7a7565a0a4ab67fb987e74e428a))
+* **deps:** resolve pnpm audit vulnerabilities ([#1005](https://github.com/grafana/traces-drilldown/issues/1005)) ([081f929](https://github.com/grafana/traces-drilldown/commit/081f9299dcf1b3b389e9ddf1042bcc364b3dcc9e))
+* preserve filter types during normalization ([#1013](https://github.com/grafana/traces-drilldown/issues/1013)) ([e050656](https://github.com/grafana/traces-drilldown/commit/e0506565b8fe10b4e27dff8887bbd8bb7e51bd1f))
+* preserve grouping across view changes ([#1042](https://github.com/grafana/traces-drilldown/issues/1042)) ([04592fa](https://github.com/grafana/traces-drilldown/commit/04592fab1bbe8c1a3c8e1d2b376dc9ac961f56f4))
+* preserve trace column picker scope ([#1045](https://github.com/grafana/traces-drilldown/issues/1045)) ([03734a2](https://github.com/grafana/traces-drilldown/commit/03734a2ef0ee1bd8614766c07e75a5b36210919e))
+* prevent duplicate subpaths in log links ([#997](https://github.com/grafana/traces-drilldown/issues/997)) ([1f6f933](https://github.com/grafana/traces-drilldown/commit/1f6f933315b5f1a4a685e0c4b0f119d1c16202af))
+* resolve intrinsic aliases in breakdowns ([#1004](https://github.com/grafana/traces-drilldown/issues/1004)) ([83d1146](https://github.com/grafana/traces-drilldown/commit/83d11467e87a49688034c522b413f48ec302b1ff))
+* **security/high/:** update dependency ws to v8.23.0 [security] ([#1035](https://github.com/grafana/traces-drilldown/issues/1035)) ([a946af4](https://github.com/grafana/traces-drilldown/commit/a946af405a47af8bf50784f73fb5e98e3b8d7285))
+* **security/medium/:** update dependency glob to v14.0.6 [security] ([#1025](https://github.com/grafana/traces-drilldown/issues/1025)) ([717ff57](https://github.com/grafana/traces-drilldown/commit/717ff57e2a6b027cc49423e6c4a824fe4d1028e1))
+* show query errors in the traces list ([#1028](https://github.com/grafana/traces-drilldown/issues/1028)) ([e3fedc2](https://github.com/grafana/traces-drilldown/commit/e3fedc2ec5ac5c5f9b8c281def3849dbaa7d2a66))
+
+
+### ♻️ Code Refactoring
+
+* **attributes:** remove redundant favorite star color override ([#1016](https://github.com/grafana/traces-drilldown/issues/1016)) ([ce62065](https://github.com/grafana/traces-drilldown/commit/ce620655288f510a333264571b5eb8d0319e05a5))
+* use shared EmptyState for empty Traces Drilldown results ([#1015](https://github.com/grafana/traces-drilldown/issues/1015)) ([8e92b52](https://github.com/grafana/traces-drilldown/commit/8e92b52d5d01c8a732c61eb766ac9f5106c49c9c))
+
+
+### 🧪 Tests
+
+* add stable selectors for traces drilldown journeys ([#1008](https://github.com/grafana/traces-drilldown/issues/1008)) ([01b5f3a](https://github.com/grafana/traces-drilldown/commit/01b5f3ab630b35b0b4558e11df83c1b9985d6f73))
+
+
+### 🧹 Chore
+
+* **build:** migrate webpack to Rspack ([#1003](https://github.com/grafana/traces-drilldown/issues/1003)) ([54a8a1e](https://github.com/grafana/traces-drilldown/commit/54a8a1e0011d30d6cecc40b1a9c6017b105b5efe))
+* bump @grafana/create-plugin configuration to 10.0.0 ([#1021](https://github.com/grafana/traces-drilldown/issues/1021)) ([eb8ced2](https://github.com/grafana/traces-drilldown/commit/eb8ced227a6f303e71214442630f70e9fdcc5e19))
+* **deps:** bumps @grafana/scenes to 9.2.2 ([#1000](https://github.com/grafana/traces-drilldown/issues/1000)) ([34a366c](https://github.com/grafana/traces-drilldown/commit/34a366c7c09cc3dd4b59e099c1306ce72f18efbb))
+* **deps:** update dependency @lezer/common to v1.5.7 ([#1022](https://github.com/grafana/traces-drilldown/issues/1022)) ([d17f527](https://github.com/grafana/traces-drilldown/commit/d17f5274d0289603f71d19f4906f0bb4da2abb13))
+* **deps:** update dependency @swc/core to v1.16.22 ([#1023](https://github.com/grafana/traces-drilldown/issues/1023)) ([2c1dc50](https://github.com/grafana/traces-drilldown/commit/2c1dc501e38897a4a8d4d5b5237dc4506ac5bc18))
+* **deps:** update dependency @swc/helpers to v0.5.24 ([#1024](https://github.com/grafana/traces-drilldown/issues/1024)) ([fcbc202](https://github.com/grafana/traces-drilldown/commit/fcbc202c11af5a33b820f3e190fd5ac0b0a4cf1d))
+* **deps:** update dependency @testing-library/user-event to v14.6.13 ([#1026](https://github.com/grafana/traces-drilldown/issues/1026)) ([eece8d9](https://github.com/grafana/traces-drilldown/commit/eece8d9915ffbb4e5b3ddc8cad5a637b0ae4a086))
+* **deps:** update dependency @types/lodash to v4.17.28 ([#1027](https://github.com/grafana/traces-drilldown/issues/1027)) ([e2319cd](https://github.com/grafana/traces-drilldown/commit/e2319cd884d297c54ee94d458088a060be830cf6))
+* **deps:** update dependency @types/react to v18.3.32 ([#1029](https://github.com/grafana/traces-drilldown/issues/1029)) ([8733ed3](https://github.com/grafana/traces-drilldown/commit/8733ed38db1c1ecedf84130f3f32b440995810bb))
+* **deps:** update dependency eslint-config-prettier to v10.1.9 ([#1030](https://github.com/grafana/traces-drilldown/issues/1030)) ([6d3bcde](https://github.com/grafana/traces-drilldown/commit/6d3bcde7a191b34fd10b0dce3685650c0ee51758))
+* **deps:** update dependency jest-canvas-mock to v2.5.8 ([#1031](https://github.com/grafana/traces-drilldown/issues/1031)) ([19f5ce2](https://github.com/grafana/traces-drilldown/commit/19f5ce2018b2ea7c712263fd77099907be102779))
+* **deps:** update dependency semver to v7.8.6 ([#1032](https://github.com/grafana/traces-drilldown/issues/1032)) ([4613dd4](https://github.com/grafana/traces-drilldown/commit/4613dd4d0f253efb4ef8b6c7b7ccf1e46ff165e1))
+* **deps:** update grafana/tempo docker tag to v2.10.10 ([#998](https://github.com/grafana/traces-drilldown/issues/998)) ([100e95e](https://github.com/grafana/traces-drilldown/commit/100e95e10964c35d0d07bcb5ec77ef30ee453203))
+* **deps:** update node.js to v24.22.3 ([#1033](https://github.com/grafana/traces-drilldown/issues/1033)) ([ba41c22](https://github.com/grafana/traces-drilldown/commit/ba41c22d7e9a1bc2bcdc3d4bfaa2ff41d71a75f8))
+* **deps:** update pnpm/action-setup action to v6.1.1 ([#1034](https://github.com/grafana/traces-drilldown/issues/1034)) ([31deb79](https://github.com/grafana/traces-drilldown/commit/31deb79b5be7afa255b7f3138f54d64962d2949e))
+* update packages ([#1037](https://github.com/grafana/traces-drilldown/issues/1037)) ([9d1e4dd](https://github.com/grafana/traces-drilldown/commit/9d1e4dd07643904ecd2cee51ad74dd8d0ffe9917))
+* update references ([#1001](https://github.com/grafana/traces-drilldown/issues/1001)) ([b6f395b](https://github.com/grafana/traces-drilldown/commit/b6f395b0504e2e2684fe058f496bf918d073eabb))
+
 ## [3.2.0](https://github.com/grafana/traces-drilldown/compare/v3.1.0...v3.2.0) (2026-11-03)
 
 
