@@ -10,7 +10,7 @@ Before this app, you would use [TraceQL](https://grafana.com/docs/tempo/latest/t
 
 Note: The Explore Traces app is now called Traces Drilldown. To learn more, read [Grafana Drilldown apps: the improved queryless experience known as the Explore apps](https://grafana.com/blog/2025/02/20/grafana-drilldown-apps-the-improved-queryless-experience-formerly-known-as-the-explore-apps/).
 
-![Traces Drilldown](docs/sources/explore-traces-homescreen.png)
+![Traces Drilldown](https://grafana.com/media/inherited/content/docs/explore-traces/next/explore-traces-homescreen.png)
 
 ## Access or install Traces Drilldown
 
