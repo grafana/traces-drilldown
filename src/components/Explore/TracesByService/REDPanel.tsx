@@ -418,6 +418,7 @@ function getStyles(theme: GrafanaTheme2) {
     titleRadioWrapper: css({
       display: 'flex',
       alignItems: 'center',
+      gap: '4px',
     }),
     actions: css({
       display: 'flex',
