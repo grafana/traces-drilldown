@@ -1,5 +1,24 @@
 # Changelog
 
+## [3.3.0](https://github.com/grafana/traces-drilldown/compare/v3.2.1...v3.3.0) (2026-12-10)
+
+
+### 🎉 Features
+
+* embed the Exceptions tab ([#1011](https://github.com/grafana/traces-drilldown/issues/1011)) ([611b086](https://github.com/grafana/traces-drilldown/commit/611b0866797c5dacc40dc70fa603841987113a32))
+
+
+### 🐛 Bug Fixes
+
+* adjust spacing between label and radio ([#1052](https://github.com/grafana/traces-drilldown/issues/1052)) ([ffdc242](https://github.com/grafana/traces-drilldown/commit/ffdc2420f6395a958f117a182875fbc57a0a165f))
+* **security/low/:** update dependency minimatch@^10 to v11.0.10 [security] ([#1046](https://github.com/grafana/traces-drilldown/issues/1046)) ([339a7a4](https://github.com/grafana/traces-drilldown/commit/339a7a4dcbef0bbf650af34e87091893c9ef1b1f))
+* **security/low/:** update dependency minimatch@^11 to v11.0.10 [security] ([#1047](https://github.com/grafana/traces-drilldown/issues/1047)) ([0393428](https://github.com/grafana/traces-drilldown/commit/03934286da1e180003c5f55af883f4eab1d84f31))
+
+
+### 🤖 Continuous Integrations
+
+* bump plugin workflows to v13 ([#1050](https://github.com/grafana/traces-drilldown/issues/1050)) ([8aadcbb](https://github.com/grafana/traces-drilldown/commit/8aadcbb39c828f72a5e3712accaba27db45aebe8))
+
 ## [3.2.1](https://github.com/grafana/traces-drilldown/compare/v3.2.0...v3.2.1) (2026-12-07)
 
 
