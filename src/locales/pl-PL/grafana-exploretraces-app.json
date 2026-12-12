@@ -64,7 +64,8 @@
     "selected-count_other": "Wybrane ({{count}}):"
   },
   "by-frame-repeater": {
-    "no-data-for-search": "Brak danych dla wyszukiwanego hasła"
+    "no-data-for-search": "Brak danych dla wyszukiwanego hasła",
+    "partial-results-hint": "Wyświetlanie {{shown}} z {{total}}. Przewiń, aby wczytać więcej, lub wyszukaj, aby zawęzić wyniki."
   },
   "duration-comparison-control": {
     "select-slowest-traces": "Wybierz najwolniejsze ślady",
@@ -124,15 +125,15 @@
     "view-label": "Wyświetl"
   },
   "load-search-modal": {
-    "no-saved-searches": "Brak zapisanych wyszukiwań do wyświetlenia.",
+    "no-saved-searches": "",
     "remove-tooltip": "Usuń",
     "select-button": "Wybierz",
-    "title": "Wczytaj zapisane wcześniej wyszukiwanie"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "Wczytaj zapisane zapytanie",
-    "load-saved-search": "Wczytaj zapisane wyszukiwanie",
-    "no-saved-searches": "Brak zapisanych wyszukiwań do wczytania"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "Otwórz w Traces Drilldown"
@@ -179,22 +180,22 @@
     "comparison-selection": "Wybór porównania"
   },
   "save-search-button": {
-    "save-in-saved-queries": "Dodaj do zapisanych zapytań",
-    "save-search": "Zapisz wyszukiwanie"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "Anuluj",
     "close": "Zamknij",
-    "existing-search-warning": "Istnieje już zapisane wyszukiwanie z tym samym zapytaniem: {{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "Opis",
       "title": "Tytuł"
     },
-    "info-alert": "Zapisane wyszukiwania są przechowywane lokalnie w przeglądarce i będą dostępne tylko na tym urządzeniu.",
+    "info-alert": "",
     "save": "Zapisz",
-    "success-message": "Wyszukiwanie zostało zapisane.",
+    "success-message": "",
     "success-title": "Powodzenie",
-    "title": "Zapisz bieżące wyszukiwanie"
+    "title": ""
   },
   "search": {
     "placeholder": "Szukaj"
@@ -204,7 +205,8 @@
   },
   "span-list-scene": {
     "description": "Wyświetl listę zakresów dla bieżącego zestawu filtrów.",
-    "open-in-new-tab": "Otwórz w nowej karcie"
+    "open-in-new-tab": "Otwórz w nowej karcie",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "Brak danych",

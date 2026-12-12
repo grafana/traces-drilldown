@@ -10,7 +10,13 @@ import {
   VAR_FILTERS_EXPR,
   VAR_DURATION_PERCENTILES_EXPR,
 } from '../../../utils/shared';
-import { getRawLabelValue, toEscapedValue, toLabelValueType } from '../../../utils/utils';
+import {
+  formatLabelValue,
+  getLabelValue,
+  getRawLabelValue,
+  toEscapedValue,
+  toLabelValueType,
+} from '../../../utils/utils';
 
 interface QueryOptions {
   metric: MetricFunction;
@@ -74,10 +80,13 @@ export function generateMetricsQuery({
 export function generateMetricsQueryForBreakdownTile(
   metric: MetricFunction,
   groupByAttribute: string,
-  frame: DataFrame
+  frame: DataFrame,
+  allowDisplayLabelFallback = false
 ): string | undefined {
   if (groupByAttribute && groupByAttribute !== ALL) {
-    const value = getBreakdownTileValue(frame, groupByAttribute);
+    const value =
+      getBreakdownTileValue(frame, groupByAttribute) ??
+      (allowDisplayLabelFallback ? formatLabelValue(getLabelValue(frame, groupByAttribute)) : undefined);
     if (value === undefined) {
       return undefined;
     }

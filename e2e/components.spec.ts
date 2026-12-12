@@ -36,13 +36,11 @@ test.describe('components', () => {
     });
   });
 
-  test('for tabs are visible', async ({ tracesExplorePage, selectors }) => {
-    await expect(tracesExplorePage.getByGrafanaSelector(selectors.components.Tab.title('Breakdown'))).toBeVisible();
-    await expect(
-      tracesExplorePage.getByGrafanaSelector(selectors.components.Tab.title('Service structure'))
-    ).toBeVisible();
-    await expect(tracesExplorePage.getByGrafanaSelector(selectors.components.Tab.title('Comparison'))).toBeVisible();
-    await expect(tracesExplorePage.getByGrafanaSelector(selectors.components.Tab.title('Traces'))).toBeVisible();
+  test('for tabs are visible', async ({ tracesExplorePage }) => {
+    await expect(tracesExplorePage.getTab('breakdown')).toBeVisible();
+    await expect(tracesExplorePage.getTab('structure')).toBeVisible();
+    await expect(tracesExplorePage.getTab('comparison')).toBeVisible();
+    await expect(tracesExplorePage.getTab('traceList')).toBeVisible();
   });
 
   test('for breakdown tab are visible', async ({ tracesExplorePage }) => {
@@ -68,6 +66,33 @@ test.describe('components', () => {
     ).toBeVisible({
       timeout: 20000,
     });
+  });
+
+  test('should keep the Resource section selected when changing trace columns', async ({ tracesExplorePage }) => {
+    const { page } = tracesExplorePage;
+    // The table does not render columns that are too far outside the viewport.
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await tracesExplorePage.getTab('traceList').click();
+    const list = page.getByTestId(testIds.tracesContainer);
+    const resource = list.getByRole('tab', { name: 'Resource', exact: true });
+    await resource.click();
+
+    // Grafana's visible checkmark covers the input, so click its wrapping label.
+    const checkboxLabel = list.getByTitle('service.name', { exact: true }).locator('label');
+    const checkbox = checkboxLabel.getByRole('checkbox');
+    const column = list.getByRole('columnheader', { name: /^(resource\.)?service\.name$/ });
+    await expect(column).toHaveCount(0);
+    await checkboxLabel.click();
+    await expect(page).toHaveURL(/[?&]var-spanListColumns=resource\.service\.name(?:&|$)/);
+    await expect(column).toBeVisible();
+    await expect(resource).toHaveAttribute('aria-selected', 'true');
+    await expect(checkbox).toBeChecked();
+
+    await checkboxLabel.click();
+    await expect(page).not.toHaveURL(/[?&]var-spanListColumns=resource\.service\.name(?:&|$)/);
+    await expect(column).toHaveCount(0);
+    await expect(checkbox).not.toBeChecked();
+    await expect(resource).toHaveAttribute('aria-selected', 'true');
   });
 
   test('pathfinder test ids are available', async ({ tracesExplorePage, grafanaVersion, selectors }) => {

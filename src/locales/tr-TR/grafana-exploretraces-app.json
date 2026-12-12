@@ -62,7 +62,8 @@
     "selected-count_other": "Seçilen ({{count}}):"
   },
   "by-frame-repeater": {
-    "no-data-for-search": "Arama terimi için veri yok"
+    "no-data-for-search": "Arama terimi için veri yok",
+    "partial-results-hint": "Toplam {{total}} taneden {{shown}} tanesi gösteriliyor. Daha fazla yüklemek için kaydırın veya sonuçları daraltmak için arama yapın."
   },
   "duration-comparison-control": {
     "select-slowest-traces": "En yavaş izleri seçin",
@@ -122,15 +123,15 @@
     "view-label": "Göster"
   },
   "load-search-modal": {
-    "no-saved-searches": "Gösterilecek kayıtlı arama yok.",
+    "no-saved-searches": "",
     "remove-tooltip": "Kaldır",
     "select-button": "Seçin",
-    "title": "Önceden kaydedilmiş bir aramayı yükleyin"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "Kayıtlı sorguyu yükle",
-    "load-saved-search": "Kayıtlı aramayı yükle",
-    "no-saved-searches": "Yüklenecek kayıtlı arama yok"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "Traces Drilldown'da aç"
@@ -177,22 +178,22 @@
     "comparison-selection": "Karşılaştırma seçimi"
   },
   "save-search-button": {
-    "save-in-saved-queries": "Kayıtlı Sorgular'a kaydet",
-    "save-search": "Aramayı kaydet"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "İptal et",
     "close": "Kapat",
-    "existing-search-warning": "Aynı sorguya sahip, daha önceden kaydedilmiş bir arama var: {{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "Açıklama",
       "title": "Başlık"
     },
-    "info-alert": "Kayıtlı aramalar tarayıcınızda yerel olarak depolanır ve yalnızca bu cihazda kullanılabilir.",
+    "info-alert": "",
     "save": "Kaydet",
-    "success-message": "Arama başarıyla kaydedildi.",
+    "success-message": "",
     "success-title": "Başarılı",
-    "title": "Mevcut aramayı kaydet"
+    "title": ""
   },
   "search": {
     "placeholder": "Ara"
@@ -202,7 +203,8 @@
   },
   "span-list-scene": {
     "description": "Mevcut filtre seti için iz parçası listesini görüntüleyin.",
-    "open-in-new-tab": "Yeni sekmede aç"
+    "open-in-new-tab": "Yeni sekmede aç",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "Veri yok",

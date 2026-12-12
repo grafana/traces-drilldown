@@ -62,7 +62,8 @@
     "selected-count_other": "Geselecteerd ({{count}}):"
   },
   "by-frame-repeater": {
-    "no-data-for-search": "Geen gegevens voor zoekterm"
+    "no-data-for-search": "Geen gegevens voor zoekterm",
+    "partial-results-hint": "{{shown}} van {{total}} weergegeven. Scrol om meer te laden of zoek om de resultaten te beperken."
   },
   "duration-comparison-control": {
     "select-slowest-traces": "Selecteer langzaamste traces",
@@ -122,15 +123,15 @@
     "view-label": "Bekijken"
   },
   "load-search-modal": {
-    "no-saved-searches": "Geen opgeslagen zoekopdrachten om weer te geven.",
+    "no-saved-searches": "",
     "remove-tooltip": "Verwijderen",
     "select-button": "Selecteren",
-    "title": "Een eerder opgeslagen zoekopdracht laden"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "Opgeslagen query laden",
-    "load-saved-search": "Opgeslagen zoekopdracht laden",
-    "no-saved-searches": "Geen opgeslagen zoekopdrachten om te laden"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "'Traces Drilldown' openen"
@@ -177,22 +178,22 @@
     "comparison-selection": "Vergelijkingsselectie"
   },
   "save-search-button": {
-    "save-in-saved-queries": "Opslaan in 'Opgeslagen queries'",
-    "save-search": "Zoekopdracht opslaan"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "Annuleren",
     "close": "Sluiten",
-    "existing-search-warning": "Er is al een eerder opgeslagen zoekopdracht met dezelfde zoekterm: {{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "Beschrijving",
       "title": "Titel"
     },
-    "info-alert": "Opgeslagen zoekopdrachten worden lokaal in je browser bewaard en zijn alleen op dit apparaat beschikbaar.",
+    "info-alert": "",
     "save": "Opslaan",
-    "success-message": "Zoekopdracht is opgeslagen.",
+    "success-message": "",
     "success-title": "Succes",
-    "title": "Huidige zoekopdracht opslaan"
+    "title": ""
   },
   "search": {
     "placeholder": "Zoeken"
@@ -202,7 +203,8 @@
   },
   "span-list-scene": {
     "description": "Bekijk een lijst met spans voor de huidige filterset.",
-    "open-in-new-tab": "In een nieuw tabblad openen"
+    "open-in-new-tab": "In een nieuw tabblad openen",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "Geen gegevens",

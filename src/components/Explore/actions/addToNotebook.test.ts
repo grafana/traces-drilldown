@@ -26,8 +26,12 @@ jest.mock('@grafana/runtime', () => ({
 jest.mock('utils/utils', () => ({
   getTraceExplorationScene: jest.fn(),
   getDataSource: () => 'tempo-production',
-  getDatasourceVariable: () => ({ getValue: () => 'tempo-production' }),
+  getDatasourceVariable: jest.fn(() => ({ getValue: () => 'tempo-production' })),
   getCurrentStep: () => 60,
+  formatLabelValue: (...args: Parameters<typeof utils.formatLabelValue>) =>
+    jest.requireActual<typeof utils>('utils/utils').formatLabelValue(...args),
+  getLabelValue: (...args: Parameters<typeof utils.getLabelValue>) =>
+    jest.requireActual<typeof utils>('utils/utils').getLabelValue(...args),
   getRawLabelValue: (...args: Parameters<typeof utils.getRawLabelValue>) =>
     jest.requireActual<typeof utils>('utils/utils').getRawLabelValue(...args),
   toLabelValueType: (...args: Parameters<typeof utils.toLabelValueType>) =>
@@ -39,7 +43,7 @@ jest.mock('../../../featureFlags/featureFlags', () => ({ useFlagTempoAlerting: (
 
 function setup() {
   const targets = [{ refId: 'A', queryType: 'traceql', query: '{ resource.service.name="${service}" } | rate()' }];
-  const menu = new PanelMenu({ alertTargets: targets });
+  const menu = new PanelMenu({ alertTargets: targets, supportsNotebookCapture: true });
   const panel = new VizPanel({
     pluginId: 'timeseries',
     title: 'Rate: ${service}',
@@ -145,6 +149,16 @@ describe('notebook tile capture', () => {
     expect(captureNotebookTile(panel, targets)?.panel.targets?.[0].query).toContain('payments');
   });
 
+  it('rejects unresolved TraceQL variables and a missing Tempo selection', () => {
+    const { panel, targets } = setup();
+    const unresolvedTargets = [{ ...targets[0], query: '{ ${missing} } | rate()' }];
+    expect(captureNotebookTile(panel, unresolvedTargets)).toBeUndefined();
+    jest.mocked(utils.getDatasourceVariable).mockReturnValueOnce({
+      getValue: () => '$ds',
+    } as ReturnType<typeof utils.getDatasourceVariable>);
+    expect(captureNotebookTile(panel, targets)).toBeUndefined();
+  });
+
   it('normalizes absolute string bounds to ISO without losing the source timezone', () => {
     const { panel, targets, root } = setup();
     root.setState({
@@ -224,35 +238,42 @@ describe('notebook tile capture', () => {
   );
 
   it.each(['123', 'true', 'checkout', '"${service}"', '"bad\\q"'])(
-    'does not offer tile exports when type or interpolation fidelity is missing: %s',
+    'keeps the existing tile actions when the value cannot be captured faithfully: %s',
     (rawValue) => {
       const { root } = setup();
       const { tile } = buildTile(root, 'span.foo', rawValue);
       const panel = tile.state.body;
       expect(panel).toBeInstanceOf(VizPanel);
-      if (!(panel instanceof VizPanel)) {
-        throw new Error('Expected a visible breakdown tile');
+      if (!(panel instanceof VizPanel) || !(panel.state.menu instanceof PanelMenu)) {
+        throw new Error('Expected the existing breakdown tile menu');
       }
-      expect(panel.state.menu).toBeUndefined();
-      expect(panel.state.$data).toBeInstanceOf(SceneDataNode);
+      const items = buildPanelMenuItems(panel.state.menu, false, true).map((item) => item.text);
+      expect(items).toContain('Explore');
+      expect(items).toContain('Add to dashboard');
+      expect(items).not.toContain('Add to notebook');
     }
   );
 
-  it('removes cached export actions when label type metadata becomes unsafe and restores them only when safe', () => {
+  it('refreshes notebook eligibility for a reused tile without replacing its menu', () => {
     const { root } = setup();
     const panels: Record<string, SceneCSSGridItem> = {};
     const { tile } = buildTile(root, 'span.foo', '"123"', panels);
     const panel = tile.state.body;
-    if (!(panel instanceof VizPanel)) {
-      throw new Error('Expected a breakdown tile');
+    if (!(panel instanceof VizPanel) || !(panel.state.menu instanceof PanelMenu)) {
+      throw new Error('Expected the breakdown tile menu');
     }
-    expect(panel.state.menu).toBeInstanceOf(PanelMenu);
+    const menu = panel.state.menu;
+    const hasNotebookAction = () =>
+      buildPanelMenuItems(menu, false, true).some((item) => item.text === 'Add to notebook');
+    expect(hasNotebookAction()).toBe(true);
 
     expect(buildTile(root, 'span.foo', '123', panels).tile).toBe(tile);
-    expect(panel.state.menu).toBeUndefined();
+    expect(panel.state.menu).toBe(menu);
+    expect(hasNotebookAction()).toBe(false);
 
     expect(buildTile(root, 'span.foo', '"123"', panels).tile).toBe(tile);
-    expect(panel.state.menu).toBeInstanceOf(PanelMenu);
+    expect(panel.state.menu).toBe(menu);
+    expect(hasNotebookAction()).toBe(true);
   });
 
   it('refreshes live capture, static Explore links and capabilities without replacing an existing tile menu', async () => {

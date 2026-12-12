@@ -62,7 +62,8 @@
     "selected-count_other": "Ausgewählt ({{count}}):"
   },
   "by-frame-repeater": {
-    "no-data-for-search": "Keine Daten für den Suchbegriff"
+    "no-data-for-search": "Keine Daten für den Suchbegriff",
+    "partial-results-hint": " {{shown}} von {{total}} werden angezeigt. Scrollen Sie nach unten, um weitere zu laden, oder suchen Sie, um die Auswahl einzugrenzen."
   },
   "duration-comparison-control": {
     "select-slowest-traces": "Langsamste Traces auswählen",
@@ -122,15 +123,15 @@
     "view-label": "Anzeigen"
   },
   "load-search-modal": {
-    "no-saved-searches": "Keine gespeicherten Suchen anzuzeigen.",
+    "no-saved-searches": "",
     "remove-tooltip": "Entfernen",
     "select-button": "Auswählen",
-    "title": "Zuvor gespeicherte Suche laden"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "Gespeicherte Abfrage laden",
-    "load-saved-search": "Gespeicherte Suche laden",
-    "no-saved-searches": "Keine gespeicherten Suchen zu laden"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "In Traces Drilldown öffnen"
@@ -177,22 +178,22 @@
     "comparison-selection": "Vergleichsauswahl"
   },
   "save-search-button": {
-    "save-in-saved-queries": "In den Abfragen „Gespeicherte Abfragen“ speichern",
-    "save-search": "Suche speichern"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "Abbrechen",
     "close": "Schließen",
-    "existing-search-warning": "Es gibt eine zuvor gespeicherte Suche mit derselben Abfrage: {{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "Beschreibung",
       "title": "Titel"
     },
-    "info-alert": "Gespeicherte Suchen werden lokal in Ihrem Browser gespeichert und nur auf diesem Gerät verfügbar sein.",
+    "info-alert": "",
     "save": "Speichern",
-    "success-message": "Suche erfolgreich gespeichert.",
+    "success-message": "",
     "success-title": "Erfolg",
-    "title": "Aktuelle Suche speichern"
+    "title": ""
   },
   "search": {
     "placeholder": "Suchen"
@@ -202,7 +203,8 @@
   },
   "span-list-scene": {
     "description": "Eine Liste der Spannen für die aktuelle Filterreihe anzeigen.",
-    "open-in-new-tab": "In neuem Tab öffnen"
+    "open-in-new-tab": "In neuem Tab öffnen",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "Keine Daten",

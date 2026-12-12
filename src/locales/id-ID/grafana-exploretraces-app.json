@@ -61,7 +61,8 @@
     "selected-count_other": "Dipilih ({{count}}):"
   },
   "by-frame-repeater": {
-    "no-data-for-search": "Tidak ada data untuk kata kunci"
+    "no-data-for-search": "Tidak ada data untuk kata kunci",
+    "partial-results-hint": "Menampilkan {{shown}} dari {{total}}. Gulir untuk memuat lebih banyak atau cari untuk mempersempit."
   },
   "duration-comparison-control": {
     "select-slowest-traces": "Pilih trace paling lambat",
@@ -121,15 +122,15 @@
     "view-label": "Lihat"
   },
   "load-search-modal": {
-    "no-saved-searches": "Tidak ada pencarian tersimpan untuk ditampilkan.",
+    "no-saved-searches": "",
     "remove-tooltip": "Hapus",
     "select-button": "Pilih",
-    "title": "Muat pencarian yang sudah disimpan sebelumnya"
+    "title": ""
   },
   "load-search-scene": {
-    "load-saved-query": "Muat Kueri tersimpan",
-    "load-saved-search": "Muat pencarian tersimpan",
-    "no-saved-searches": "Tidak ada pencarian tersimpan untuk dimuat"
+    "load-saved-query": "",
+    "load-saved-search": "",
+    "no-saved-searches": ""
   },
   "open-in-explore-traces-button": {
     "label": "Buka di Traces Drilldown"
@@ -176,22 +177,22 @@
     "comparison-selection": "Pilihan perbandingan"
   },
   "save-search-button": {
-    "save-in-saved-queries": "Simpan di Kueri Kueri Tersimpan",
-    "save-search": "Simpan pencarian"
+    "save-in-saved-queries": "",
+    "save-search": ""
   },
   "save-search-modal": {
     "cancel": "Batalkan",
     "close": "Tutup",
-    "existing-search-warning": "Ada pencarian tersimpan sebelumnya dengan kueri yang sama: {{title}}",
+    "existing-search-warning": "",
     "field": {
       "description": "Deskripsi",
       "title": "Judul"
     },
-    "info-alert": "Pencarian tersimpan disimpan secara lokal di browser Anda dan hanya akan tersedia di perangkat ini.",
+    "info-alert": "",
     "save": "Simpan",
-    "success-message": "Pencarian berhasil disimpan.",
+    "success-message": "",
     "success-title": "Berhasil",
-    "title": "Simpan pencarian saat ini"
+    "title": ""
   },
   "search": {
     "placeholder": "Cari"
@@ -201,7 +202,8 @@
   },
   "span-list-scene": {
     "description": "Lihat daftar span untuk rangkaian filter saat ini.",
-    "open-in-new-tab": "Buka di tab baru"
+    "open-in-new-tab": "Buka di tab baru",
+    "query-error": ""
   },
   "sparkline-cell": {
     "no-data": "Tidak ada data",

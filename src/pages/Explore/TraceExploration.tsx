@@ -1,7 +1,8 @@
+import { testIds } from 'utils/testIds';
 import { css } from '@emotion/css';
 import React, { useCallback, useEffect } from 'react';
 
-import { GrafanaTheme2, AdHocVariableFilter } from '@grafana/data';
+import { GrafanaTheme2, AdHocVariableFilter, dateMath, locationUtil } from '@grafana/data';
 import {
   CustomVariable,
   DataSourceVariable,
@@ -16,8 +17,9 @@ import {
   SceneTimePicker,
   SceneTimeRange,
   SceneVariableSet,
+  getUrlState,
 } from '@grafana/scenes';
-import { useReturnToPrevious } from '@grafana/runtime';
+import { locationService, logError, useReturnToPrevious } from '@grafana/runtime';
 import { Icon, Stack, useStyles2, LinkButton, Input } from '@grafana/ui';
 import { t, Trans } from '@grafana/i18n';
 
@@ -40,6 +42,8 @@ import {
   getFiltersVariable,
   getPrimarySignalVariable,
   getUrlForExploration,
+  getUrlForValues,
+  isExceptionsEmbed,
 } from '../../utils/utils';
 import { TraceDrawerScene } from '../../components/Explore/TracesByService/TraceDrawerScene';
 import { VariableHide } from '@grafana/schema';
@@ -89,6 +93,30 @@ export interface TraceExplorationState extends SharedExplorationState, SceneObje
   notebookCapture?: NotebookCapture;
 }
 
+function urlTime(value: string, roundUp: boolean): string {
+  // "2026-11-10T08:00:00Z" is not a unix timestamp. The URL parser reads it as 2026.
+  if (value.includes('now') || /^\d+$/.test(value)) {
+    return value;
+  }
+  const parsed = dateMath.parse(value, roundUp);
+  return parsed?.isValid() ? String(parsed.valueOf()) : value;
+}
+
+function openTraceInDrilldown(exploration: TraceExploration, traceId: string, spanId?: string) {
+  const params = getUrlState(exploration);
+  params.traceId = traceId;
+  if (spanId) {
+    params.spanId = spanId;
+  }
+  if (typeof params.from === 'string') {
+    params.from = urlTime(params.from, false);
+  }
+  if (typeof params.to === 'string') {
+    params.to = urlTime(params.to, true);
+  }
+  locationService.push(locationUtil.stripBaseFromUrl(getUrlForValues(params)));
+}
+
 export class TraceExploration extends SceneObjectBase<TraceExplorationState> {
   protected _urlSync = new SceneObjectUrlSyncConfig(this, {
     keys: ['traceId', 'spanId'],
@@ -122,22 +150,37 @@ export class TraceExploration extends SceneObjectBase<TraceExplorationState> {
       this.setState({ topScene: getTopScene(this.state) });
     }
 
+    // The exceptions embed does not render EmbeddedHeader, which otherwise selects all spans.
+    if (isExceptionsEmbed(this.state)) {
+      getPrimarySignalVariable(this).changeValueTo(primarySignalOptions[1].value!);
+    }
+
     if (!this._kgInitialized) {
       this._kgInitialized = true;
       if (isKgAnnotationsFeatureEnabled()) {
-        const kg = getKgSceneProps();
-        if (kg) {
-          this.setState({
-            $data: this.state.$data ?? kg.$data,
-            $behaviors: [...(this.state.$behaviors ?? []), ...kg.behaviors],
-            controls: [kg.controls, ...this.state.controls],
-          });
-        }
+        getKgSceneProps()
+          .then((kg) => {
+            if (!kg) {
+              return;
+            }
+
+            this.setState({
+              $data: this.state.$data ?? kg.$data,
+              $behaviors: [...(this.state.$behaviors ?? []), ...kg.behaviors],
+              controls: [kg.controls, ...this.state.controls],
+            });
+          })
+          .catch(logError);
       }
     }
 
     this._subs.add(
       this.subscribeToEvent(EventTraceOpened, (event) => {
+        // No drawer in the exceptions embed. Leave the scene alone and open Drilldown.
+        if (isExceptionsEmbed(this.state)) {
+          openTraceInDrilldown(this, event.payload.traceId, event.payload.spanId);
+          return;
+        }
         this.setState({
           traceId: event.payload.traceId,
           spanId: event.payload.spanId,
@@ -163,7 +206,8 @@ export class TraceExploration extends SceneObjectBase<TraceExplorationState> {
       }
     });
 
-    if (this.state.issueDetector) {
+    // The exceptions embed never shows this warning, and the probe query competes with the exceptions query.
+    if (this.state.issueDetector && !isExceptionsEmbed(this.state)) {
       if (!this.state.issueDetector.isActive) {
         this.state.issueDetector.activate();
       }
@@ -423,7 +467,7 @@ const TraceExplorationHeader = ({ controls, model }: TraceExplorationHeaderProps
       <Stack gap={1} justifyContent={'space-between'} wrap={'wrap'}>
         <Stack gap={1} alignItems={'center'} wrap={'wrap'}>
           {dsVariable && (
-            <Stack gap={0} alignItems={'center'}>
+            <Stack data-testid={testIds.datasourceRegion} gap={0} alignItems={'center'}>
               <div className={styles.datasourceLabel}>
                 <Trans i18nKey="trace-exploration.header.data-source">Data source</Trans>
               </div>
@@ -431,12 +475,12 @@ const TraceExplorationHeader = ({ controls, model }: TraceExplorationHeaderProps
             </Stack>
           )}
         </Stack>
-        <div className={styles.controls}>
+        <div data-testid={testIds.controlsRegion} className={styles.controls}>
           <EntityAssertionsWidget serviceName={serviceName || ''} model={model} />
-          <SaveSearchButton sceneRef={model} />
           {traceExploration.state.loadSearchScene && (
             <traceExploration.state.loadSearchScene.Component model={traceExploration.state.loadSearchScene} />
           )}
+          <SaveSearchButton sceneRef={model} />
           {controls.map((control) => (
             <control.Component key={control.state.key} model={control} />
           ))}
@@ -452,7 +496,7 @@ const TraceExplorationHeader = ({ controls, model }: TraceExplorationHeaderProps
             {primarySignalVariable && <primarySignalVariable.Component model={primarySignalVariable} />}
           </Stack>
           {filtersVariable && (
-            <div>
+            <div data-testid={testIds.filtersRegion}>
               <filtersVariable.Component model={filtersVariable} />
             </div>
           )}
@@ -462,14 +506,20 @@ const TraceExplorationHeader = ({ controls, model }: TraceExplorationHeaderProps
             <Trans i18nKey="trace-exploration.header.trace-id">Trace ID</Trans>
           </div>
           <Input
+            data-testid={testIds.traceIdInput}
             placeholder={t('trace-exploration.header.trace-id-placeholder', 'Enter an ID and press Enter')}
             value={localTraceId ?? ''}
             suffix={
               <Stack direction="row" alignItems="center" gap={1} width="40px">
                 {localTraceId && (
                   <>
-                    <Icon name="times" onClick={() => setLocalTraceId('')} cursor="pointer" />
-                    <Icon name="enter" onClick={onTraceIdSubmit} cursor="pointer" />
+                    <Icon
+                      data-testid={testIds.traceIdClear}
+                      name="times"
+                      onClick={() => setLocalTraceId('')}
+                      cursor="pointer"
+                    />
+                    <Icon data-testid={testIds.traceIdSubmit} name="enter" onClick={onTraceIdSubmit} cursor="pointer" />
                   </>
                 )}
               </Stack>

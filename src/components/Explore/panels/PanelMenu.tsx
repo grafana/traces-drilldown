@@ -1,5 +1,5 @@
 import { css } from '@emotion/css';
-import { PanelMenuItem, locationUtil, toURLRange, urlUtil } from '@grafana/data';
+import { PanelMenuItem, locationUtil, toIconName, toURLRange, urlUtil } from '@grafana/data';
 import { usePluginComponent } from '@grafana/runtime';
 import { t } from '@grafana/i18n';
 import {
@@ -37,6 +37,7 @@ interface PanelMenuState extends SceneObjectState {
   isCreateAlertAvailable?: boolean;
   /** Per-panel TraceQL targets for alerting (breakdown tiles). */
   alertTargets?: AlertPanelTarget[];
+  supportsNotebookCapture?: boolean;
   /** Parent breakdown scene handles modal + analytics so menu unmount does not drop the modal. */
   onBreakdownCreateAlert?: PanelMenuCreateAlertHandler;
 }
@@ -78,7 +79,7 @@ export class PanelMenu extends SceneObjectBase<PanelMenuState> implements VizPan
   }
 
   public static readonly Component = ({ model }: SceneComponentProps<PanelMenu>) => {
-    const { body, query, alertTargets, onBreakdownCreateAlert } = model.useState();
+    const { body, query, alertTargets, supportsNotebookCapture, onBreakdownCreateAlert } = model.useState();
     const NotebookForm = useNotebookForm();
     const { component: CreateAlertModal } = usePluginComponent(CREATE_ALERT_FROM_PANEL_PLUGIN_ID);
     const isTempoAlertingEnabled = useFlagTempoAlerting();
@@ -101,6 +102,7 @@ export class PanelMenu extends SceneObjectBase<PanelMenuState> implements VizPan
       body,
       query,
       alertTargets,
+      supportsNotebookCapture,
       onBreakdownCreateAlert,
       CreateAlertModal,
       isTempoAlertingEnabled,
@@ -168,15 +170,16 @@ export function buildPanelMenuItems(
   const vizPanel = sceneGraph.findObject(model, (object) => object instanceof VizPanel);
   if (
     isNotebookAvailable &&
+    model.state.supportsNotebookCapture &&
     canAddToNotebook() &&
     vizPanel instanceof VizPanel &&
     isNotebookTile(vizPanel, model.state.alertTargets)
   ) {
     items.push({
       text: t('panel-menu.add-to-notebook', 'Add to notebook'),
-      iconClassName: 'book',
+      iconClassName: toIconName('gf-notebook') ?? 'book',
       onClick: () => {
-        if (!canAddToNotebook()) {
+        if (!model.state.supportsNotebookCapture || !canAddToNotebook()) {
           return;
         }
         const capture = captureNotebookTile(vizPanel, model.state.alertTargets);

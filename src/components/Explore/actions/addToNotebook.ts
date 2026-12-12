@@ -45,10 +45,10 @@ export function isNotebookTile(vizPanel: VizPanel, targets?: AlertPanelTarget[])
   return (
     vizPanel.state.pluginId === 'timeseries' &&
     vizPanel.state.$data instanceof SceneDataNode &&
-    Boolean(targets?.length) &&
-    Boolean(
-      targets?.every((target) => target.queryType === 'traceql' && typeof target.query === 'string' && target.query)
-    )
+    targets?.length === 1 &&
+    targets[0].queryType === 'traceql' &&
+    typeof targets[0].query === 'string' &&
+    Boolean(targets[0].query.trim())
   );
 }
 
@@ -57,19 +57,32 @@ export function captureNotebookTile(vizPanel: VizPanel, targets?: AlertPanelTarg
     return undefined;
   }
   const { panel, range } = getPanelData(vizPanel, targets);
-  if (!panel.targets?.length || typeof panel.datasource !== 'object' || !panel.datasource?.uid) {
+  const panelTargets = panel.targets;
+  const query = panelTargets?.[0]?.query;
+  const datasource = panel.datasource;
+  if (
+    !panelTargets?.length ||
+    typeof query !== 'string' ||
+    !query.trim() ||
+    /\$\{[^}]+\}/.test(query) ||
+    typeof datasource !== 'object' ||
+    datasource?.type !== 'tempo' ||
+    !datasource.uid ||
+    datasource.uid.startsWith('$')
+  ) {
     return undefined;
   }
+  const timeZone = sceneGraph.getTimeRange(vizPanel).getTimeZone();
   const step = getCurrentStep(vizPanel);
   return {
     panel: cloneNotebookPanel({
       ...panel,
-      targets: panel.targets.map((target) => ({ ...target, ...(step !== undefined && { step }) })),
+      targets: panelTargets.map((target) => ({ ...target, ...(step !== undefined && { step }) })),
     }),
     capturedTimeRange: {
       from: captureBound(range.raw.from, range.from),
       to: captureBound(range.raw.to, range.to),
-      timeZone: sceneGraph.getTimeRange(vizPanel).getTimeZone(),
+      timeZone: !timeZone || timeZone === 'browser' ? Intl.DateTimeFormat().resolvedOptions().timeZone : timeZone,
     },
   };
 }

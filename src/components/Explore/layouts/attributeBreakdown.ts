@@ -142,7 +142,10 @@ export function getLayoutChild(
       },
     });
 
-    const scopedQuery = generateMetricsQueryForBreakdownTile(metric, variable.getValueText(), frame);
+    const groupByAttribute = variable.getValueText();
+    const notebookQuery = generateMetricsQueryForBreakdownTile(metric, groupByAttribute, frame);
+    // Existing exports can use the display label when Tempo's result does not retain its type.
+    const scopedQuery = notebookQuery ?? generateMetricsQueryForBreakdownTile(metric, groupByAttribute, frame, true);
     const traceExploration = getTraceExplorationScene(scene);
     const query = scopedQuery ? sceneGraph.interpolate(traceExploration, scopedQuery) : undefined;
 
@@ -160,7 +163,7 @@ export function getLayoutChild(
         ]
       : [];
 
-    const menuState = { query, alertTargets, onBreakdownCreateAlert };
+    const menuState = { query, alertTargets, supportsNotebookCapture: Boolean(notebookQuery), onBreakdownCreateAlert };
     if (existingGridItem) {
       const panel = existingGridItem.state.body;
       if (panel instanceof VizPanel) {
