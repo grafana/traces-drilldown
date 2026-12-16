@@ -52,6 +52,24 @@ The selector appears only when **Duration** is selected.
 You can create an alert rule directly from a **Breakdown** panel when Tempo alerting is available.
 Open the panel menu and select **Create alert** to open Grafana Alerting pre-populated with the panel's query, so you can be notified when the metric crosses a threshold.
 
+### Add a Breakdown chart to a notebook
+
+Save a chart alongside your investigation notes so you can return to the same service or attribute value later.
+For example, if you group errors by `resource.service.name`, you can save just the chart for the affected service.
+
+1. On the **Breakdown** tab, select an attribute and choose **Grid** or **Rows**.
+1. Open the panel menu for the chart you want to save and select **Add to notebook**.
+1. Name a new notebook or select an existing notebook you can edit.
+1. Select **Lock time range** to use the chart's time range, or leave it unchecked to follow the notebook's time range.
+   For a relative range, select **Convert to an absolute time range** to save the exact start and end times.
+1. Select **Add to notebook**, then select **Open notebook** in the confirmation message.
+
+The notebook runs the saved TraceQL query against the same Tempo data source with the filters and attribute value you selected.
+The chart doesn't include individual traces or exemplar links.
+
+If **Add to notebook** is missing, check that your Grafana instance supports adding charts to notebooks and that you can create or edit notebooks.
+The action also stays hidden when Traces Drilldown can't resolve the Tempo data source or reliably reproduce the selected attribute value in a query.
+
 ## Use the Comparison tab
 
 The **Comparison** tab helps you surface and rank which span attributes are most correlated with the selected metric so you can spot what's driving your trace-level issues.
