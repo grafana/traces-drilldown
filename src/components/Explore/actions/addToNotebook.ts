@@ -72,7 +72,7 @@ function getNotebookTileData(vizPanel: VizPanel, targets?: AlertPanelTarget[]) {
   if (settings?.type !== 'tempo' || settings.uid !== datasource.uid) {
     return undefined;
   }
-  return { panel, panelTargets, range };
+  return { panel, range };
 }
 
 export function isNotebookTile(vizPanel: VizPanel, targets?: AlertPanelTarget[]): boolean {
@@ -84,15 +84,20 @@ export function captureNotebookTile(vizPanel: VizPanel, targets?: AlertPanelTarg
   if (!data) {
     return undefined;
   }
-  const { panel, panelTargets, range } = data;
+  const { panel, range } = data;
+  const notebookPanel = cloneNotebookPanel(panel);
+  // Breakdown synchronizes the axis across tiles. A standalone chart should scale to its own series.
+  delete notebookPanel.fieldConfig?.defaults?.max;
   const timeRange = sceneGraph.getTimeRange(vizPanel);
   const timeZone = timeRange.getTimeZone();
   const step = getCurrentStep(vizPanel);
+  if (step !== undefined) {
+    for (const target of notebookPanel.targets ?? []) {
+      target.step = step;
+    }
+  }
   return {
-    panel: cloneNotebookPanel({
-      ...panel,
-      targets: panelTargets.map((target) => ({ ...target, ...(step !== undefined && { step }) })),
-    }),
+    panel: notebookPanel,
     capturedTimeRange: {
       from: captureBound(range.raw.from, range.from),
       to: captureBound(range.raw.to, range.to),

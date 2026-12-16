@@ -147,6 +147,17 @@ describe('notebook tile capture', () => {
     expect(JSON.stringify(capture)).not.toContain('private-trace-id');
   });
 
+  it('drops the shared Breakdown axis limit without changing the source tile', () => {
+    const { panel, targets } = setup();
+    panel.setState({ fieldConfig: { defaults: { unit: 'reqps', min: 0, max: 240 }, overrides: [] } });
+
+    const capture = captureNotebookTile(panel, targets);
+
+    expect(capture?.panel.fieldConfig?.defaults).toEqual({ unit: 'reqps', min: 0 });
+    expect(panel.state.fieldConfig.defaults.max).toBe(240);
+    expect(targets[0]).not.toHaveProperty('step');
+  });
+
   it('passes the fiscal calendar to the picker for conversion to an absolute range', () => {
     const { panel, targets, root } = setup();
     root.setState({
