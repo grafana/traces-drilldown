@@ -129,14 +129,6 @@ const getStyles = (theme: GrafanaTheme2) => ({
   `,
   customMenu: css`
     width: 230px;
-
-    [class$='grafana-select-option-grafana-select-option-focused'] {
-      background: transparent;
-
-      ::before {
-        display: none;
-      }
-    }
   `,
   heading: css({
     padding: theme.spacing(1, 1, 0.75, 0.75),
