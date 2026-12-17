@@ -268,7 +268,7 @@ export class StructureTabScene extends SceneObjectBase<ServicesTabSceneState> {
           <>
             <div>
               <Trans i18nKey="structure-scene.rate-description">
-                Analyse the service structure of the traces that match the current filters.
+                Analyze the service structure of the traces that match the current filters.
               </Trans>
             </div>
             <div>
@@ -285,7 +285,7 @@ export class StructureTabScene extends SceneObjectBase<ServicesTabSceneState> {
           <>
             <div>
               <Trans i18nKey="structure-scene.errors-description">
-                Analyse the errors structure of the traces that match the current filters.
+                Analyze the error structure of the traces that match the current filters.
               </Trans>
             </div>
             <div>
@@ -302,7 +302,7 @@ export class StructureTabScene extends SceneObjectBase<ServicesTabSceneState> {
           <>
             <div>
               <Trans i18nKey="structure-scene.duration-description">
-                Analyse the structure of slow spans from the traces that match the current filters.
+                Analyze the structure of slow spans from the traces that match the current filters.
               </Trans>
             </div>
             <div>
