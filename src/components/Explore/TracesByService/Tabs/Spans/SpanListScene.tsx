@@ -160,8 +160,10 @@ export class SpanListScene extends SceneObjectBase<SpanListSceneState> {
         panel: new SceneFlexLayout({
           direction: 'row',
           children: [
-            new LoadingStateScene({
-              component: SkeletonComponent,
+            new SceneFlexItem({
+              body: new LoadingStateScene({
+                component: SkeletonComponent,
+              }),
             }),
           ],
         }),
