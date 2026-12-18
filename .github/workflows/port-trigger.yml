@@ -1,0 +1,36 @@
+name: Port (trigger)
+on:
+  pull_request:
+    branches: [main]
+    types: [closed, labeled]
+permissions: {}
+jobs:
+  trigger:
+    if: >-
+      github.event_name == 'pull_request' && github.event.repository.private == false &&
+      vars.PORT_DESTINATION != '' &&
+      github.repository_owner == 'grafana' && github.event.repository.fork == false &&
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.id == github.event.repository.id &&
+      github.event.pull_request.base.repo.id == github.event.repository.id &&
+      ((github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'port downstream')) ||
+       (github.event.action == 'labeled' && github.event.label.name == 'port downstream'))
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .github/scripts/port.mts
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+      - run: node .github/scripts/port.mts trigger
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pr_info
+          path: ${{ runner.temp }}/pr_info.json
+          retention-days: 1
