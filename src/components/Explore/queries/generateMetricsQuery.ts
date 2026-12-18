@@ -1,7 +1,22 @@
 import type { DataFrame } from '@grafana/data';
 
-import { ALL, MetricFunction, VAR_FILTERS_EXPR, VAR_DURATION_PERCENTILES_EXPR } from '../../../utils/shared';
-import { formatLabelValue, getLabelValue } from '../../../utils/utils';
+import {
+  ALL,
+  ALWAYS_DURATION_KEYS,
+  ALWAYS_QUOTED_KEYS,
+  KEYWORD_KIND_VALUES,
+  KEYWORD_STATUS_VALUES,
+  MetricFunction,
+  VAR_FILTERS_EXPR,
+  VAR_DURATION_PERCENTILES_EXPR,
+} from '../../../utils/shared';
+import {
+  formatLabelValue,
+  getLabelValue,
+  getRawLabelValue,
+  toEscapedValue,
+  toLabelValueType,
+} from '../../../utils/utils';
 
 interface QueryOptions {
   metric: MetricFunction;
@@ -66,16 +81,61 @@ export function generateMetricsQueryForBreakdownTile(
   metric: MetricFunction,
   groupByAttribute: string,
   frame: DataFrame
-): string {
-  if (groupByAttribute && groupByAttribute !== ALL) {
-    return generateMetricsQuery({
+): { query: string; supportsNotebookCapture: boolean } {
+  if (!groupByAttribute || groupByAttribute === ALL) {
+    return { query: generateMetricsQuery({ metric }), supportsNotebookCapture: false };
+  }
+
+  const typedValue = getBreakdownTileValue(frame, groupByAttribute);
+  // Existing actions can use a display label. Notebook capture needs an unambiguous TraceQL value.
+  const value = typedValue ?? formatLabelValue(getLabelValue(frame, groupByAttribute));
+  return {
+    query: generateMetricsQuery({
       metric,
       groupByKey: groupByAttribute,
-      extraFilters: `${groupByAttribute}=${formatLabelValue(getLabelValue(frame, groupByAttribute))}`,
+      extraFilters: `${groupByAttribute}=${value}`,
       appendGroupByNilGuard: false,
-    });
+    }),
+    supportsNotebookCapture: typedValue !== undefined,
+  };
+}
+
+function getBreakdownTileValue(frame: DataFrame, attribute: string): string | undefined {
+  const rawValue = getRawLabelValue(frame, attribute);
+  if (rawValue == null) {
+    return undefined;
   }
-  return generateMetricsQuery({ metric });
+
+  const quoted = rawValue.startsWith('"');
+  let value = rawValue;
+  if (quoted) {
+    try {
+      const decoded: unknown = JSON.parse(rawValue);
+      if (typeof decoded !== 'string') {
+        return undefined;
+      }
+      value = decoded;
+    } catch {
+      return undefined;
+    }
+  }
+
+  const keywords =
+    attribute === 'status' || attribute === 'span:status'
+      ? KEYWORD_STATUS_VALUES
+      : attribute === 'kind' || attribute === 'span:kind'
+        ? KEYWORD_KIND_VALUES
+        : undefined;
+  if (keywords) {
+    return keywords.has(value) ? toEscapedValue(toLabelValueType('keyword', value), value) : undefined;
+  }
+  if (ALWAYS_DURATION_KEYS.has(attribute)) {
+    return /[a-zµ]/.test(value) && toLabelValueType('duration', value) === 'bare' ? value : undefined;
+  }
+  if ((quoted || ALWAYS_QUOTED_KEYS.has(attribute)) && !value.includes('$')) {
+    return toEscapedValue(toLabelValueType('string', value), value);
+  }
+  return undefined;
 }
 
 export function getMetricsTempoQuery(options: QueryOptions) {

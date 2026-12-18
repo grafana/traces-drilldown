@@ -8,6 +8,7 @@ import {
   SceneFlexLayout,
   sceneGraph,
   SceneObject,
+  VizPanel,
   VizPanelState,
 } from '@grafana/scenes';
 import { t } from '@grafana/i18n';
@@ -141,19 +142,17 @@ export function getLayoutChild(
       },
     });
 
-    if (existingGridItem) {
-      existingGridItem.state.body?.setState({ $data: dataNode });
-      return existingGridItem;
-    }
-
-    const scopedQuery = generateMetricsQueryForBreakdownTile(metric, variable.getValueText(), frame);
-    const traceExploration = getTraceExplorationScene(scene);
-    const query = sceneGraph.interpolate(traceExploration, scopedQuery);
-
+    const groupByAttribute = variable.getValueText();
+    const { query: scopedQuery, supportsNotebookCapture } = generateMetricsQueryForBreakdownTile(
+      metric,
+      groupByAttribute,
+      frame
+    );
+    const query = sceneGraph.interpolate(getTraceExplorationScene(scene), scopedQuery);
     const alertTargets: AlertPanelTarget[] = [
       {
         refId: 'A',
-        query,
+        query: scopedQuery,
         queryType: 'traceql',
         tableType: 'spans',
         limit: 100,
@@ -162,15 +161,21 @@ export function getLayoutChild(
       },
     ];
 
+    const menuState = { query, alertTargets, supportsNotebookCapture, onBreakdownCreateAlert };
+    if (existingGridItem) {
+      const panel = existingGridItem.state.body;
+      if (panel instanceof VizPanel) {
+        if (panel.state.menu instanceof PanelMenu) {
+          panel.state.menu.setState(menuState);
+        }
+        panel.setState({ $data: dataNode });
+      }
+      return existingGridItem;
+    }
+
     const panel = (metric === 'duration' ? linesPanelConfig(metric).setUnit('s') : barsPanelConfig(metric))
-      .setTitle(getTitle(frame, variable.getValueText()))
-      .setMenu(
-        new PanelMenu({
-          query,
-          alertTargets,
-          onBreakdownCreateAlert,
-        })
-      )
+      .setTitle(getTitle(frame, groupByAttribute))
+      .setMenu(new PanelMenu(menuState))
       .setShowMenuAlways(true)
       .setData(dataNode);
 

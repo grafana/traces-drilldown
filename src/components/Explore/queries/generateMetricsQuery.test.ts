@@ -69,28 +69,75 @@ describe('generateMetricsQueryForBreakdownTile', () => {
         name: 'Value',
         type: FieldType.number,
         values: [1],
-        labels: { 'resource.service.name': 'checkout' },
+        labels: { 'resource.service.name': '"checkout"' },
         config: {},
       },
     ],
   };
 
-  it('matches aggregate query when group-by is All', () => {
-    expect(generateMetricsQueryForBreakdownTile('rate', ALL, frameWithServiceLabel)).toEqual(
-      generateMetricsQuery({ metric: 'rate' })
-    );
-  });
-
-  it('matches aggregate query when group-by attribute is empty', () => {
-    expect(generateMetricsQueryForBreakdownTile('rate', '', frameWithServiceLabel)).toEqual(
-      generateMetricsQuery({ metric: 'rate' })
-    );
+  it.each([ALL, ''])('keeps the aggregate query without offering capture for group-by "%s"', (attribute) => {
+    expect(generateMetricsQueryForBreakdownTile('rate', attribute, frameWithServiceLabel)).toEqual({
+      query: generateMetricsQuery({ metric: 'rate' }),
+      supportsNotebookCapture: false,
+    });
   });
 
   it('adds equality filter and by() without redundant != nil when value is pinned', () => {
-    expect(generateMetricsQueryForBreakdownTile('rate', 'resource.service.name', frameWithServiceLabel)).toEqual(
-      '{${primarySignal} && ${filters} && resource.service.name="checkout"} | rate() by(resource.service.name)'
-    );
+    expect(generateMetricsQueryForBreakdownTile('rate', 'resource.service.name', frameWithServiceLabel)).toEqual({
+      query: '{${primarySignal} && ${filters} && resource.service.name="checkout"} | rate() by(resource.service.name)',
+      supportsNotebookCapture: true,
+    });
+  });
+
+  it.each([
+    ['status', 'error', 'error'],
+    ['span:status', '"ok"', 'ok'],
+    ['kind', '"server"', 'server'],
+    ['span:kind', 'client', 'client'],
+    ['span.foo', '"123"', '"123"'],
+    ['span.foo', '"true"', '"true"'],
+    ['span.foo', '""', '""'],
+    ['span.network.protocol.version', '123', '"123"'],
+    ['duration', '100ms', '100ms'],
+    ['span.foo', JSON.stringify('say "hi"\\there\n\t\r'), JSON.stringify('say "hi"\\there\n\t\r')],
+  ])('preserves the typed tile predicate %s=%s', (attribute, rawValue, expectedValue) => {
+    const frame: DataFrame = {
+      ...frameWithServiceLabel,
+      fields: [{ ...frameWithServiceLabel.fields[0], labels: { [attribute]: rawValue } }],
+    };
+
+    expect(generateMetricsQueryForBreakdownTile('rate', attribute, frame)).toEqual({
+      query: `{\${primarySignal} && \${filters} && ${attribute}=${expectedValue}} | rate() by(${attribute})`,
+      supportsNotebookCapture: true,
+    });
+  });
+
+  it.each([
+    ['span.foo', '123'],
+    ['span.foo', 'true'],
+    ['span.foo', 'error'],
+    ['span.foo', 'checkout'],
+    ['span.foo', '"unterminated'],
+    ['span.foo', '"bad\\q"'],
+    ['span.foo', '"${service}"'],
+    ['status', '"server"'],
+    ['status', 'unknown'],
+    ['kind', '"error"'],
+    ['duration', '123'],
+    ['duration', 'not-a-duration'],
+  ])('excludes an ambiguous or unsafe tile predicate %s=%s', (attribute, rawValue) => {
+    const frame: DataFrame = {
+      ...frameWithServiceLabel,
+      fields: [{ ...frameWithServiceLabel.fields[0], labels: { [attribute]: rawValue } }],
+    };
+
+    expect(generateMetricsQueryForBreakdownTile('rate', attribute, frame).supportsNotebookCapture).toBe(false);
+  });
+
+  it('disables capture when label metadata is missing', () => {
+    expect(
+      generateMetricsQueryForBreakdownTile('rate', 'span.missing', frameWithServiceLabel).supportsNotebookCapture
+    ).toBe(false);
   });
 });
 
