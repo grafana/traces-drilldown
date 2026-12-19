@@ -140,6 +140,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "Přidat na dashboard",
+    "add-to-notebook": "",
     "create-alert": "Vytvořit výstrahu",
     "explore": "Prozkoumat",
     "navigation": "Navigace"
