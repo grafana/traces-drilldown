@@ -138,6 +138,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "Hozzáadás az irányítópulthoz",
+    "add-to-notebook": "",
     "create-alert": "Riasztás létrehozása",
     "explore": "Explore",
     "navigation": "Navigáció"

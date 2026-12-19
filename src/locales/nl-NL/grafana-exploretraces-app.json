@@ -138,6 +138,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "Toevoegen aan dashboard",
+    "add-to-notebook": "",
     "create-alert": "Waarschuwing aanmaken",
     "explore": "Verkennen",
     "navigation": "Navigatie"
