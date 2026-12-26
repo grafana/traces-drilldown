@@ -137,6 +137,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "Tambahkan ke dasbor",
+    "add-to-notebook": "",
     "create-alert": "Buat peringatan",
     "explore": "Telusuri",
     "navigation": "Navigasi"

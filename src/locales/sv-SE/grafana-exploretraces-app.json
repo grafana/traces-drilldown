@@ -138,6 +138,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "Lägg till i instrumentpanelen",
+    "add-to-notebook": "",
     "create-alert": "Skapa larm",
     "explore": "Utforska",
     "navigation": "Navigering"

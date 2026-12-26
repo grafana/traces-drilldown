@@ -137,6 +137,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "ダッシュボードに追加",
+    "add-to-notebook": "",
     "create-alert": "アラートを作成",
     "explore": "探索",
     "navigation": "ナビゲーション"
