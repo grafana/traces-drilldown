@@ -138,6 +138,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "Panoya ekle",
+    "add-to-notebook": "",
     "create-alert": "Uyarı oluştur",
     "explore": "Keşfet",
     "navigation": "Gezinme"
