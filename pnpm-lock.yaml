@@ -7,7 +7,7 @@ settings:
 overrides:
   chokidar: ^5.0.0
   semver: ^7.8.5
-  ua-parser-js: 2.0.10
+  ua-parser-js: 2.0.11
   moment: ^2.31.0
   dompurify: ^3.4.14
   js-cookie: ^3.0.7
@@ -5371,8 +5371,8 @@ packages:
   ua-is-frozen@0.1.2:
     resolution: {integrity: sha512-RwKDW2p3iyWn4UbaxpP2+VxwqXh0jpvdxsYpZ5j/MLLiQOfbsV5shpgQiw93+KMYQPcteeMQ289MaAFzs3G9pw==}
 
-  ua-parser-js@2.0.10:
-    resolution: {integrity: sha512-t+3Ktbq0Ies2vaSezfOaWiolH4OigQIO1dk+1xDpOydB1COVPocVYOrEV5rqZ0kFY9XYG1v9LutCyMgYBpABcw==}
+  ua-parser-js@2.0.11:
+    resolution: {integrity: sha512-psggL9R6FzKvSinyTHEMZZWqFFqmcEidWD38AJm6/Axk0TUyrIyeK/MKUhZCf/2xCVRqAgr1fBNspE1bxmUTyg==}
     hasBin: true
 
   unbash@4.0.12:
@@ -6326,13 +6326,13 @@ snapshots:
   '@grafana/faro-web-sdk@2.13.0':
     dependencies:
       '@grafana/faro-core': 2.13.0
-      ua-parser-js: 2.0.10
+      ua-parser-js: 2.0.11
       web-vitals: 6.2.3
 
   '@grafana/faro-web-sdk@2.8.0':
     dependencies:
       '@grafana/faro-core': 2.13.0
-      ua-parser-js: 2.0.10
+      ua-parser-js: 2.0.11
       web-vitals: 5.3.0
 
   '@grafana/i18n@13.2.3(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.8.3)':
@@ -11530,7 +11530,7 @@ snapshots:
 
   ua-is-frozen@0.1.2: {}
 
-  ua-parser-js@2.0.10:
+  ua-parser-js@2.0.11:
     dependencies:
       detect-europe-js: 0.1.2
       is-standalone-pwa: 0.1.1
