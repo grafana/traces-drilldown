@@ -1,2 +1,5 @@
+[settings]
+idiomatic_version_file_enable_tools = ["pnpm"]
+
 [tools]
 node = "24.22.3"
