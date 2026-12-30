@@ -40,6 +40,7 @@ overrides:
   # i18next-pseudo imports only i18next types; reuse @grafana/i18n's patched version.
   'i18next@^19': '26.5.10'
   papaparse: '^5.7.1'
+  parse5: '8.1.1'
 
 minimumReleaseAgeExclude:
   - '@grafana/scenes@9.2.2'
