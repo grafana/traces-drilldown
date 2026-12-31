@@ -1,5 +1,39 @@
 # Changelog
 
+## [3.3.0](https://github.com/grafana/traces-drilldown/compare/v3.2.1...v3.3.0) (2026-12-31)
+
+
+### 🎉 Features
+
+* add Traces Drilldown Breakdown charts to notebooks ([#972](https://github.com/grafana/traces-drilldown/issues/972)) ([c1c3bef](https://github.com/grafana/traces-drilldown/commit/c1c3bef2e7da85810fa6e10563360c99727ec3cd))
+* embed the Exceptions tab ([#1011](https://github.com/grafana/traces-drilldown/issues/1011)) ([611b086](https://github.com/grafana/traces-drilldown/commit/611b0866797c5dacc40dc70fa603841987113a32))
+
+
+### 🐛 Bug Fixes
+
+* adjust spacing between label and radio ([#1052](https://github.com/grafana/traces-drilldown/issues/1052)) ([ffdc242](https://github.com/grafana/traces-drilldown/commit/ffdc2420f6395a958f117a182875fbc57a0a165f))
+* keep trace list loading skeleton inside its panel ([#1057](https://github.com/grafana/traces-drilldown/issues/1057)) ([922cf7b](https://github.com/grafana/traces-drilldown/commit/922cf7baccc8637ab2f2dd449bdedf0e6f9b63ea))
+* **security/high/:** update dependency ws to v8.23.2 [security] ([#1068](https://github.com/grafana/traces-drilldown/issues/1068)) ([17349f7](https://github.com/grafana/traces-drilldown/commit/17349f7e206570f106e48c6001f343e88c578151))
+* **security/high/:** update dependency ws to v8.23.4 [security] ([#1070](https://github.com/grafana/traces-drilldown/issues/1070)) ([4954c64](https://github.com/grafana/traces-drilldown/commit/4954c64bd9a93a172e8056b1ed80af5d91ce5a2f))
+* **security/low/:** update dependency minimatch@^10 to v11.0.10 [security] ([#1046](https://github.com/grafana/traces-drilldown/issues/1046)) ([339a7a4](https://github.com/grafana/traces-drilldown/commit/339a7a4dcbef0bbf650af34e87091893c9ef1b1f))
+* **security/low/:** update dependency minimatch@^11 to v11.0.10 [security] ([#1047](https://github.com/grafana/traces-drilldown/issues/1047)) ([0393428](https://github.com/grafana/traces-drilldown/commit/03934286da1e180003c5f55af883f4eab1d84f31))
+* **security/medium/:** update dependency minimatch@^10 to v11.0.25 [security] ([#1064](https://github.com/grafana/traces-drilldown/issues/1064)) ([c42cd28](https://github.com/grafana/traces-drilldown/commit/c42cd2877b482e8541ff2543330667d253a8d55b))
+* **security/medium/:** update dependency minimatch@^11 to v11.0.25 [security] ([#1065](https://github.com/grafana/traces-drilldown/issues/1065)) ([bd8addf](https://github.com/grafana/traces-drilldown/commit/bd8addf2eb2643b414b4473a391eb01b27ba88fb))
+* **security/medium/:** update dependency semver to v7.8.6 [security] ([#1055](https://github.com/grafana/traces-drilldown/issues/1055)) ([f790049](https://github.com/grafana/traces-drilldown/commit/f7900494381b5d034d9cd2010d7546da8987a38a))
+* **security/medium/:** update dependency ua-parser-js to v2.0.11 [security] ([#1063](https://github.com/grafana/traces-drilldown/issues/1063)) ([7032206](https://github.com/grafana/traces-drilldown/commit/7032206b998b67d630b024e20373e14db9f89eff))
+
+
+### 📝 Documentation
+
+* Remove committed image from synced documentation ([#1051](https://github.com/grafana/traces-drilldown/issues/1051)) ([746b253](https://github.com/grafana/traces-drilldown/commit/746b2530c5faa2952616222d24f5e9db57cd5578))
+
+
+### 🤖 Continuous Integrations
+
+* bump plugin workflows to v13 ([#1050](https://github.com/grafana/traces-drilldown/issues/1050)) ([8aadcbb](https://github.com/grafana/traces-drilldown/commit/8aadcbb39c828f72a5e3712accaba27db45aebe8))
+* migrate get-vault-secrets to v2.2.1 ([#1053](https://github.com/grafana/traces-drilldown/issues/1053)) ([8e28ca3](https://github.com/grafana/traces-drilldown/commit/8e28ca32a2db00c237791953ca7eef57a278ac78))
+* re-run Assistant approval check when a review is submitted ([#1058](https://github.com/grafana/traces-drilldown/issues/1058)) ([0d19f65](https://github.com/grafana/traces-drilldown/commit/0d19f65c15bea19e35c81d3cea6839e1b1b1d20e))
+
 ## [3.2.1](https://github.com/grafana/traces-drilldown/compare/v3.2.0...v3.2.1) (2026-12-07)
 
 
