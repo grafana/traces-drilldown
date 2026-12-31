@@ -28,7 +28,7 @@ overrides:
   serialize-javascript: ^7.1.0
   'js-yaml@^3': ^4.3.2
   micromatch: npm:picomatch@^2.3.2
-  glob: 14.0.6
+  glob: 15.0.14
   'minimatch@^10': 11.0.25
   'minimatch@^11': 11.0.25
   'cross-spawn@^7': 7.1.2
