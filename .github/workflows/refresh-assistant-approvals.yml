@@ -17,6 +17,6 @@ jobs:
     permissions:
       actions: write # re-run the approval check
       pull-requests: read # read the PR head commit
-    uses: grafana/security-github-actions/.github/workflows/reusable-refresh-bot-pr-approvals.yml@330c2040b84c053a217775042429801717646fd7 # main
+    uses: grafana/security-github-actions/.github/workflows/reusable-refresh-bot-pr-approvals.yml@a0362e73980e1eb6971b54358e026c2b7bb571dc # main
     with:
       workflow-paths: '[".github/workflows/org-required-assistant-approvals.yml"]'
