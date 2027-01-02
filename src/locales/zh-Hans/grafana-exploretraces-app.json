@@ -137,6 +137,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "添加到面板",
+    "add-to-notebook": "",
     "create-alert": "创建警报",
     "explore": "探索",
     "navigation": "导航"

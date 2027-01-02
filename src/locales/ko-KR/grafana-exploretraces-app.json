@@ -137,6 +137,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "대시보드에 추가",
+    "add-to-notebook": "",
     "create-alert": "경고 생성",
     "explore": "탐색",
     "navigation": "내비게이션"

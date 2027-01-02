@@ -137,6 +137,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "新增至儀表板",
+    "add-to-notebook": "",
     "create-alert": "建立警示",
     "explore": "探索",
     "navigation": "導覽"

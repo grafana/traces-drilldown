@@ -140,6 +140,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "Добавить на дашборд",
+    "add-to-notebook": "",
     "create-alert": "Создать оповещение",
     "explore": "Explore",
     "navigation": "Навигация"
