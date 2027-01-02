@@ -140,6 +140,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "Dodaj do pulpitu",
+    "add-to-notebook": "",
     "create-alert": "Utwórz alert",
     "explore": "Eksploruj",
     "navigation": "Nawigacja"

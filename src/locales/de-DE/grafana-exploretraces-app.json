@@ -138,6 +138,7 @@
   },
   "panel-menu": {
     "add-to-dashboard": "Zu Dashboard hinzufügen",
+    "add-to-notebook": "",
     "create-alert": "Warnung erstellen",
     "explore": "Explore",
     "navigation": "Navigation"
